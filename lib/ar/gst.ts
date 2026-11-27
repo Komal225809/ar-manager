@@ -3,6 +3,8 @@ import type { Invoice, Paise } from './types';
 /** The seller's state. Customers in the same state are charged CGST + SGST; others IGST (R3). */
 export const SELLER_STATE = 'Maharashtra';
 export const DEFAULT_GST_RATE_PCT = 18;
+/** Rates offered on the invoice form. R3 says the rate is 18%, so it is the default. */
+export const GST_RATES = [18, 12, 5, 28, 0] as const;
 
 export interface GstSplit {
   cgst: Paise;
