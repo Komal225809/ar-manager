@@ -23,6 +23,9 @@ export function formatDate(d: IsoDate | null | undefined): string {
   return `${day}-${MONTHS[Number(m) - 1]}-${y}`;
 }
 
+/** Ageing bucket key ('1-30') to its display label ('1–30'). */
+export const bucketLabel = (b: string): string => b.replace('-', '–');
+
 export function formatPct(n: number | null, digits = 0): string {
   return n === null ? '—' : `${n.toFixed(digits)}%`;
 }
