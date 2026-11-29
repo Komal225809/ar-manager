@@ -1,0 +1,3102 @@
+I'll start by reading the project instructions and the brief.
+
+Bash Inspect project root, AGENTS.md, brief size
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && cat AGENTS.md && ls -la && git log --oneline | head && wc -l docs/BRIEF.md && ls -la .env* 2>/dev/null; cat package.json 2>/dev/null
+
+OUT
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+total 332
+drwxr-xr-x 1 ASUS 197121      0 Nov 27 22:58 .
+drwxr-xr-x 1 ASUS 197121      0 Nov 27 22:08 ..
+-rw-r--r-- 1 ASUS 197121    331 Nov 27 22:58 .env.local
+drwxr-xr-x 1 ASUS 197121      0 Nov 27 22:24 .git
+-rw-r--r-- 1 ASUS 197121    480 Nov 27 22:16 .gitignore
+drwxr-xr-x 1 ASUS 197121      0 Nov 27 22:19 .next
+-rw-r--r-- 1 ASUS 197121    679 Nov 27 22:19 AGENTS.md
+-rw-r--r-- 1 ASUS 197121   1450 Nov 27 22:16 README.md
+drwxr-xr-x 1 ASUS 197121      0 Nov 27 22:16 app
+drwxr-xr-x 1 ASUS 197121      0 Nov 27 20:58 docs
+-rw-r--r-- 1 ASUS 197121    465 Nov 27 22:16 eslint.config.mjs
+-rw-r--r-- 1 ASUS 197121    288 Nov 27 22:19 next-env.d.ts
+-rw-r--r-- 1 ASUS 197121    318 Nov 27 22:16 next.config.ts
+drwxr-xr-x 1 ASUS 197121      0 Nov 27 22:23 node_modules
+-rw-r--r-- 1 ASUS 197121 248268 Nov 27 22:23 package-lock.json
+-rw-r--r-- 1 ASUS 197121    666 Nov 27 22:23 package.json
+drwxr-xr-x 1 ASUS 197121      0 Nov 27 22:16 public
+-rw-r--r-- 1 ASUS 197121    666 Nov 27 22:16 tsconfig.json
+cc01980 Scaffold Next.js skeleton
+a72df6a Move brief to docs/BRIEF.md
+873 docs/BRIEF.md
+-rw-r--r-- 1 ASUS 197121 331 Nov 27 22:58 .env.local
+{
+  "name": "ar-manager-ca-it-main",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}
+Read f:\assignment\ar-manager-ca-it-main\docs\BRIEF.md
+Now checking .env.local (without printing secrets fully) and the existing scaffold.
+
+Bash Check env file, gitignore, scaffold files, Next docs
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && sed -E 's/=(.{12}).*/=\1…/' .env.local && git status --short && git check-ignore .env.local && ls app public && cat app/page.tsx app/layout.tsx app/globals.css next.config.ts tsconfig.json eslint.config.mjs .gitignore && ls node_modules/next/dist/docs/ && node -v
+
+OUT
+SUPABASE_URL=https://jxll…
+SUPABASE_ANON_KEY=eyJhbGciOiJI…
+WORKSPACE_ID=0092e312-123…
+.env.local
+app:
+favicon.ico
+globals.css
+layout.tsx
+page.tsx
+
+public:
+file.svg
+globe.svg
+next.svg
+vercel.svg
+window.svg
+import Image from "next/image";
+
+export default function Home() {
+  return (
+    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
+      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+        <Image
+          className="dark:invert h-5 w-[100px]"
+          src="/next.svg"
+          alt="Next.js logo"
+          width={100}
+          height={20}
+          priority
+        />
+        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
+          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
+            To get started, edit the{" "}
+            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
+              page.tsx
+            </code>{" "}
+            file.
+          </h1>
+          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
+            Looking for a starting point or more instructions? Head over to{" "}
+            <a
+              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+              className="font-medium text-zinc-950 dark:text-zinc-50"
+            >
+              Templates
+            </a>{" "}
+            or the{" "}
+            <a
+              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+              className="font-medium text-zinc-950 dark:text-zinc-50"
+            >
+              Learning
+            </a>{" "}
+            center.
+          </p>
+        </div>
+        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+          <a
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
+            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Image
+              className="dark:invert h-[14px] w-4"
+              src="/vercel.svg"
+              alt="Vercel logomark"
+              width={16}
+              height={14}
+            />
+            Deploy Now
+          </a>
+          <a
+            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
+            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Documentation
+          </a>
+        </div>
+      </main>
+    </div>
+  );
+}
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "Create Next App",
+  description: "Generated by create next app",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col">{children}</body>
+    </html>
+  );
+}
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  /* config options here */
+  cacheComponents: true,
+  partialPrefetching: true,
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
+};
+
+export default nextConfig;
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "**/*.mts"
+  ],
+  "exclude": ["node_modules"]
+}
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
+
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  // Override default ignores of eslint-config-next.
+  globalIgnores([
+    // Default ignores of eslint-config-next:
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+  ]),
+]);
+
+export default eslintConfig;
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+01-app
+02-pages
+03-architecture
+04-community
+index.md
+v26.13.1
+Finding: .env.local uses WORKSPACE_ID, but the brief (§4.4 step 6, §4.5) requires AR_WORKSPACE_ID. I'll rename it, then test the connection.
+
+Bash Rename env var and test Supabase connection
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && sed -i 's/^WORKSPACE_ID=/AR_WORKSPACE_ID=/' .env.local && sed -E 's/=(.{12}).*/=\1…/' .env.local && set -a && . ./.env.local && set +a && curl -s "$SUPABASE_URL/rest/v1/customers?select=code,name&order=code" -H "apikey: $SUPABASE_ANON_KEY" -H "x-workspace: $AR_WORKSPACE_ID"; echo; curl -s "$SUPABASE_URL/rest/v1/invoices?select=*&limit=2" -H "apikey: $SUPABASE_ANON_KEY" -H "x-workspace: $AR_WORKSPACE_ID"; echo; for t in invoices credit_notes receipts allocations notes; do printf "$t: "; curl -s "$SUPABASE_URL/rest/v1/$t?select=id" -H "apikey: $SUPABASE_ANON_KEY" -H "x-workspace: $AR_WORKSPACE_ID" | grep -o '"id"' | wc -l; done
+
+OUT
+SUPABASE_URL=https://jxll…
+SUPABASE_ANON_KEY=eyJhbGciOiJI…
+AR_WORKSPACE_ID=0092e312-123…
+[{"code":"C001","name":"Tamhini Foods Pvt. Ltd."}, 
+ {"code":"C002","name":"Varandha Freight LLP"}, 
+ {"code":"C003","name":"Kundalika Castings Pvt. Ltd."}, 
+ {"code":"C004","name":"Pawana Healthcare Pvt. Ltd."}, 
+ {"code":"C005","name":"Sabarmati Retail Ventures Pvt. Ltd."}, 
+ {"code":"C006","name":"Mulshi Agro Producers"}, 
+ {"code":"C007","name":"Krishnaveni Infra Projects Ltd."}, 
+ {"code":"C008","name":"Kamshet Hospitality Pvt. Ltd."}]
+[{"id":3132,"workspace_id":"0092e312-1233-4473-a016-b0a394f8846c","invoice_no":"BWA/25-26/0141","customer_id":878,"invoice_date":"2026-01-20","due_date":"2026-02-19","description":"Cost audit support, Q3","taxable_value":150000.00,"gst_rate_pct":18.00,"cgst":0.00,"sgst":0.00,"igst":27000.00,"total":177000.00,"is_cancelled":false,"is_disputed":false,"created_at":"2026-11-27T17:28:48.787821+00:00"}, 
+ {"id":3133,"workspace_id":"0092e312-1233-4473-a016-b0a394f8846c","invoice_no":"BWA/25-26/0156","customer_id":878,"invoice_date":"2026-02-25","due_date":"2026-03-27","description":"Inventory valuation review","taxable_value":90000.00,"gst_rate_pct":18.00,"cgst":0.00,"sgst":0.00,"igst":16200.00,"total":106200.00,"is_cancelled":false,"is_disputed":false,"created_at":"2026-11-27T17:28:48.787821+00:00"}]
+invoices: 29
+credit_notes: 1
+receipts: 17
+allocations: 18
+notes: 7
+Row counts match the sample data, so the connection is good. I'm reading the Next.js 16.4 docs next, since the scaffold's cacheComponents setting changes how dynamic pages behave.
+Bash List Next.js docs files
+IN
+cd "f:/assignment/ar-manager-ca-it-main/node_modules/next/dist/docs" && find . -name "*.md" | sed 's|^\./||' | grep -v "02-pages" | head -300 | tr '\n' ' ' ; echo; grep -rl "partialPrefetching" . | head
+
+OUT
+01-app/01-getting-started/01-installation.md 01-app/01-getting-started/02-project-structure.md 01-app/01-getting-started/03-layouts-and-pages.md 01-app/01-getting-started/04-linking-and-navigating.md 01-app/01-getting-started/05-server-and-client-components.md 01-app/01-getting-started/06-fetching-data.md 01-app/01-getting-started/07-mutating-data.md 01-app/01-getting-started/08-caching.md 01-app/01-getting-started/09-revalidating.md 01-app/01-getting-started/10-error-handling.md 01-app/01-getting-started/11-css.md 01-app/01-getting-started/12-images.md 01-app/01-getting-started/13-fonts.md 01-app/01-getting-started/14-metadata-and-og-images.md 01-app/01-getting-started/15-route-handlers.md 01-app/01-getting-started/16-proxy.md 01-app/01-getting-started/17-deploying.md 01-app/01-getting-started/18-upgrading.md 01-app/01-getting-started/index.md 01-app/02-guides/adopting-partial-prefetching.md 01-app/02-guides/ai-agents.md 01-app/02-guides/analytics.md 01-app/02-guides/authentication-with-cache-components.md 01-app/02-guides/authentication.md 01-app/02-guides/backend-for-frontend.md 01-app/02-guides/building.md 01-app/02-guides/caching-without-cache-components.md 01-app/02-guides/cdn-caching.md 01-app/02-guides/ci-build-caching.md 01-app/02-guides/client-side-data-fetching/index.md 01-app/02-guides/client-side-data-fetching/swr.md 01-app/02-guides/client-side-data-fetching/tanstack-query.md 01-app/02-guides/content-security-policy.md 01-app/02-guides/css-in-js.md 01-app/02-guides/custom-server.md 01-app/02-guides/data-security.md 01-app/02-guides/debugging.md 01-app/02-guides/deploying-to-platforms.md 01-app/02-guides/draft-mode.md 01-app/02-guides/environment-variables.md 01-app/02-guides/forms.md 01-app/02-guides/how-revalidation-works.md 01-app/02-guides/incremental-static-regeneration-cache-components.md 01-app/02-guides/incremental-static-regeneration.md 01-app/02-guides/index.md 01-app/02-guides/instant-navigation.md 01-app/02-guides/instrumentation.md 01-app/02-guides/interactive-apps.md 01-app/02-guides/internationalization.md 01-app/02-guides/json-ld.md 01-app/02-guides/keeping-pages-static.md 01-app/02-guides/lazy-loading.md 01-app/02-guides/local-development.md 01-app/02-guides/mcp.md 01-app/02-guides/mdx.md 01-app/02-guides/memory-usage.md 01-app/02-guides/migrating/app-router-migration.md 01-app/02-guides/migrating/from-create-react-app.md 01-app/02-guides/migrating/from-vite.md 01-app/02-guides/migrating/index.md 01-app/02-guides/migrating-to-cache-components.md 01-app/02-guides/multi-tenant.md 01-app/02-guides/multi-zones.md 01-app/02-guides/offline-support.md 01-app/02-guides/open-telemetry.md 01-app/02-guides/optimizing-prefetching.md 01-app/02-guides/optimizing-the-static-shell.md 01-app/02-guides/package-bundling.md 01-app/02-guides/ppr-platform-guide.md 01-app/02-guides/prefetching.md 01-app/02-guides/preserving-ui-state.md 01-app/02-guides/preventing-flash-before-hydration.md 01-app/02-guides/production-checklist.md 01-app/02-guides/progressive-web-apps.md 01-app/02-guides/public-static-pages.md 01-app/02-guides/redirecting.md 01-app/02-guides/rendering-philosophy.md 01-app/02-guides/sass.md 01-app/02-guides/scripts.md 01-app/02-guides/self-hosting.md 01-app/02-guides/server-actions.md 01-app/02-guides/server-and-client-boundary.md 01-app/02-guides/single-page-applications.md 01-app/02-guides/static-exports.md 01-app/02-guides/streaming.md 01-app/02-guides/tailwind-v3-css.md 01-app/02-guides/testing/cypress.md 01-app/02-guides/testing/index.md 01-app/02-guides/testing/jest.md 01-app/02-guides/testing/playwright.md 01-app/02-guides/testing/vitest.md 01-app/02-guides/third-party-libraries.md 01-app/02-guides/upgrading/agent-upgrade.md 01-app/02-guides/upgrading/codemods.md 01-app/02-guides/upgrading/index.md 01-app/02-guides/upgrading/version-14.md 01-app/02-guides/upgrading/version-15.md 01-app/02-guides/upgrading/version-16.md 01-app/02-guides/videos.md 01-app/02-guides/view-transitions.md 01-app/03-api-reference/01-directives/index.md 01-app/03-api-reference/01-directives/use-cache-private.md 01-app/03-api-reference/01-directives/use-cache-remote.md 01-app/03-api-reference/01-directives/use-cache.md 01-app/03-api-reference/01-directives/use-client.md 01-app/03-api-reference/01-directives/use-server.md 01-app/03-api-reference/02-components/font.md 01-app/03-api-reference/02-components/form.md 01-app/03-api-reference/02-components/image.md 01-app/03-api-reference/02-components/index.md 01-app/03-api-reference/02-components/link.md 01-app/03-api-reference/02-components/script.md 01-app/03-api-reference/03-file-conventions/01-metadata/app-icons.md 01-app/03-api-reference/03-file-conventions/01-metadata/index.md 01-app/03-api-reference/03-file-conventions/01-metadata/manifest.md 01-app/03-api-reference/03-file-conventions/01-metadata/opengraph-image.md 01-app/03-api-reference/03-file-conventions/01-metadata/robots.md 01-app/03-api-reference/03-file-conventions/01-metadata/sitemap.md 01-app/03-api-reference/03-file-conventions/02-route-segment-config/dynamicParams.md 01-app/03-api-reference/03-file-conventions/02-route-segment-config/ensureStatic.md 01-app/03-api-reference/03-file-conventions/02-route-segment-config/index.md 01-app/03-api-reference/03-file-conventions/02-route-segment-config/instant.md 01-app/03-api-reference/03-file-conventions/02-route-segment-config/maxDuration.md 01-app/03-api-reference/03-file-conventions/02-route-segment-config/preferredRegion.md 01-app/03-api-reference/03-file-conventions/02-route-segment-config/prefetch.md 01-app/03-api-reference/03-file-conventions/02-route-segment-config/runtime.md 01-app/03-api-reference/03-file-conventions/default.md 01-app/03-api-reference/03-file-conventions/dynamic-routes.md 01-app/03-api-reference/03-file-conventions/error.md 01-app/03-api-reference/03-file-conventions/forbidden.md 01-app/03-api-reference/03-file-conventions/index.md 01-app/03-api-reference/03-file-conventions/instrumentation-client.md 01-app/03-api-reference/03-file-conventions/instrumentation.md 01-app/03-api-reference/03-file-conventions/intercepting-routes.md 01-app/03-api-reference/03-file-conventions/layout.md 01-app/03-api-reference/03-file-conventions/loading.md 01-app/03-api-reference/03-file-conventions/mdx-components.md 01-app/03-api-reference/03-file-conventions/middleware.md 01-app/03-api-reference/03-file-conventions/not-found.md 01-app/03-api-reference/03-file-conventions/page.md 01-app/03-api-reference/03-file-conventions/parallel-routes.md 01-app/03-api-reference/03-file-conventions/proxy.md 01-app/03-api-reference/03-file-conventions/public-folder.md 01-app/03-api-reference/03-file-conventions/route-groups.md 01-app/03-api-reference/03-file-conventions/route.md 01-app/03-api-reference/03-file-conventions/src-folder.md 01-app/03-api-reference/03-file-conventions/template.md 01-app/03-api-reference/03-file-conventions/unauthorized.md 01-app/03-api-reference/04-functions/after.md 01-app/03-api-reference/04-functions/cacheLife.md 01-app/03-api-reference/04-functions/cacheTag.md 01-app/03-api-reference/04-functions/catchError.md 01-app/03-api-reference/04-functions/connection.md 01-app/03-api-reference/04-functions/cookies.md 01-app/03-api-reference/04-functions/draft-mode.md 01-app/03-api-reference/04-functions/fetch.md 01-app/03-api-reference/04-functions/forbidden.md 01-app/03-api-reference/04-functions/generate-image-metadata.md 01-app/03-api-reference/04-functions/generate-metadata.md 01-app/03-api-reference/04-functions/generate-sitemaps.md 01-app/03-api-reference/04-functions/generate-static-params.md 01-app/03-api-reference/04-functions/generate-viewport.md 01-app/03-api-reference/04-functions/headers.md 01-app/03-api-reference/04-functions/image-response.md 01-app/03-api-reference/04-functions/index.md 01-app/03-api-reference/04-functions/io.md 01-app/03-api-reference/04-functions/navigation.md 01-app/03-api-reference/04-functions/next-request.md 01-app/03-api-reference/04-functions/next-response.md 01-app/03-api-reference/04-functions/next-root-params.md 01-app/03-api-reference/04-functions/not-found.md 01-app/03-api-reference/04-functions/permanentRedirect.md 01-app/03-api-reference/04-functions/prefetch.md 01-app/03-api-reference/04-functions/redirect.md 01-app/03-api-reference/04-functions/refresh.md 01-app/03-api-reference/04-functions/revalidatePath.md 01-app/03-api-reference/04-functions/revalidateTag.md 01-app/03-api-reference/04-functions/unauthorized.md 01-app/03-api-reference/04-functions/unstable_cache.md 01-app/03-api-reference/04-functions/unstable_noStore.md 01-app/03-api-reference/04-functions/unstable_rethrow.md 01-app/03-api-reference/04-functions/updateTag.md 01-app/03-api-reference/04-functions/use-link-status.md 01-app/03-api-reference/04-functions/use-offline.md 01-app/03-api-reference/04-functions/use-params.md 01-app/03-api-reference/04-functions/use-pathname.md 01-app/03-api-reference/04-functions/use-report-web-vitals.md 01-app/03-api-reference/04-functions/use-router.md 01-app/03-api-reference/04-functions/use-search-params.md 01-app/03-api-reference/04-functions/use-selected-layout-segment.md 01-app/03-api-reference/04-functions/use-selected-layout-segments.md 01-app/03-api-reference/04-functions/use-server-inserted-html.md 01-app/03-api-reference/04-functions/userAgent.md 01-app/03-api-reference/05-config/01-next-config-js/adapterPath.md 01-app/03-api-reference/05-config/01-next-config-js/agentFeedback.md 01-app/03-api-reference/05-config/01-next-config-js/agentRules.md 01-app/03-api-reference/05-config/01-next-config-js/agentUpgrade.md 01-app/03-api-reference/05-config/01-next-config-js/allowedDevOrigins.md 01-app/03-api-reference/05-config/01-next-config-js/appDir.md 01-app/03-api-reference/05-config/01-next-config-js/assetPrefix.md 01-app/03-api-reference/05-config/01-next-config-js/authInterrupts.md 01-app/03-api-reference/05-config/01-next-config-js/basePath.md 01-app/03-api-reference/05-config/01-next-config-js/cacheComponents.md 01-app/03-api-reference/05-config/01-next-config-js/cacheHandlers.md 01-app/03-api-reference/05-config/01-next-config-js/cacheLife.md 01-app/03-api-reference/05-config/01-next-config-js/cacheMaxMemorySize.md 01-app/03-api-reference/05-config/01-next-config-js/compress.md 01-app/03-api-reference/05-config/01-next-config-js/crossOrigin.md 01-app/03-api-reference/05-config/01-next-config-js/cssChunking.md 01-app/03-api-reference/05-config/01-next-config-js/deploymentId.md 01-app/03-api-reference/05-config/01-next-config-js/devIndicators.md 01-app/03-api-reference/05-config/01-next-config-js/distDir.md 01-app/03-api-reference/05-config/01-next-config-js/enablePrerenderSourceMaps.md 01-app/03-api-reference/05-config/01-next-config-js/env.md 01-app/03-api-reference/05-config/01-next-config-js/expireTime.md 01-app/03-api-reference/05-config/01-next-config-js/exportPathMap.md 01-app/03-api-reference/05-config/01-next-config-js/exposeTestingApiInProductionBuild.md 01-app/03-api-reference/05-config/01-next-config-js/generateBuildId.md 01-app/03-api-reference/05-config/01-next-config-js/generateEtags.md 01-app/03-api-reference/05-config/01-next-config-js/headers.md 01-app/03-api-reference/05-config/01-next-config-js/htmlLimitedBots.md 01-app/03-api-reference/05-config/01-next-config-js/httpAgentOptions.md 01-app/03-api-reference/05-config/01-next-config-js/images.md 01-app/03-api-reference/05-config/01-next-config-js/incrementalCacheHandlerPath.md 01-app/03-api-reference/05-config/01-next-config-js/index.md 01-app/03-api-reference/05-config/01-next-config-js/inlineCss.md 01-app/03-api-reference/05-config/01-next-config-js/instrumentationClientInject.md 01-app/03-api-reference/05-config/01-next-config-js/logging.md 01-app/03-api-reference/05-config/01-next-config-js/mdxRs.md 01-app/03-api-reference/05-config/01-next-config-js/onDemandEntries.md 01-app/03-api-reference/05-config/01-next-config-js/optimizePackageImports.md 01-app/03-api-reference/05-config/01-next-config-js/output.md 01-app/03-api-reference/05-config/01-next-config-js/outputHashSalt.md 01-app/03-api-reference/05-config/01-next-config-js/pageExtensions.md 01-app/03-api-reference/05-config/01-next-config-js/partialPrefetching.md 01-app/03-api-reference/05-config/01-next-config-js/poweredByHeader.md 01-app/03-api-reference/05-config/01-next-config-js/prefetchInlining.md 01-app/03-api-reference/05-config/01-next-config-js/productionBrowserSourceMaps.md 01-app/03-api-reference/05-config/01-next-config-js/proxyClientMaxBodySize.md 01-app/03-api-reference/05-config/01-next-config-js/reactCompiler.md 01-app/03-api-reference/05-config/01-next-config-js/reactMaxHeadersLength.md 01-app/03-api-reference/05-config/01-next-config-js/reactStrictMode.md 01-app/03-api-reference/05-config/01-next-config-js/redirects.md 01-app/03-api-reference/05-config/01-next-config-js/rewrites.md 01-app/03-api-reference/05-config/01-next-config-js/sassOptions.md 01-app/03-api-reference/05-config/01-next-config-js/serverActions.md 01-app/03-api-reference/05-config/01-next-config-js/serverComponentsHmrCache.md 01-app/03-api-reference/05-config/01-next-config-js/serverExternalPackages.md 01-app/03-api-reference/05-config/01-next-config-js/skipProxyUrlNormalize.md 01-app/03-api-reference/05-config/01-next-config-js/skipTrailingSlashRedirect.md 01-app/03-api-reference/05-config/01-next-config-js/staleTimes.md 01-app/03-api-reference/05-config/01-next-config-js/staticGeneration.md 01-app/03-api-reference/05-config/01-next-config-js/supportsImmutableAssets.md 01-app/03-api-reference/05-config/01-next-config-js/taint.md 01-app/03-api-reference/05-config/01-next-config-js/trailingSlash.md 01-app/03-api-reference/05-config/01-next-config-js/transpilePackages.md 01-app/03-api-reference/05-config/01-next-config-js/turbopack.md 01-app/03-api-reference/05-config/01-next-config-js/turbopackChunking.md 01-app/03-api-reference/05-config/01-next-config-js/turbopackFileSystemCache.md 01-app/03-api-reference/05-config/01-next-config-js/turbopackGc.md 01-app/03-api-reference/05-config/01-next-config-js/turbopackIgnoreIssue.md 01-app/03-api-reference/05-config/01-next-config-js/turbopackLazyDynamicImports.md 01-app/03-api-reference/05-config/01-next-config-js/turbopackLazyDynamicImportsSSR.md 01-app/03-api-reference/05-config/01-next-config-js/turbopackLocalPostcssConfig.md 01-app/03-api-reference/05-config/01-next-config-js/turbopackMemoryEviction.md 01-app/03-api-reference/05-config/01-next-config-js/turbopackPluginRuntimeStrategy.md 01-app/03-api-reference/05-config/01-next-config-js/turbopackRustReactCompiler.md 01-app/03-api-reference/05-config/01-next-config-js/typedRoutes.md 01-app/03-api-reference/05-config/01-next-config-js/typescript.md 01-app/03-api-reference/05-config/01-next-config-js/urlImports.md 01-app/03-api-reference/05-config/01-next-config-js/useLightningcss.md 01-app/03-api-reference/05-config/01-next-config-js/useOffline.md 01-app/03-api-reference/05-config/01-next-config-js/useTypeScriptCli.md 01-app/03-api-reference/05-config/01-next-config-js/webpack.md 01-app/03-api-reference/05-config/01-next-config-js/webVitalsAttribution.md 01-app/03-api-reference/05-config/02-typescript.md 01-app/03-api-reference/05-config/03-eslint.md 01-app/03-api-reference/05-config/index.md 01-app/03-api-reference/06-cli/create-next-app.md 01-app/03-api-reference/06-cli/index.md 01-app/03-api-reference/06-cli/next.md 01-app/03-api-reference/07-adapters/01-configuration.md 01-app/03-api-reference/07-adapters/02-creating-an-adapter.md 01-app/03-api-reference/07-adapters/03-api-reference.md 01-app/03-api-reference/07-adapters/04-testing-adapters.md 01-app/03-api-reference/07-adapters/05-routing-with-next-routing.md 01-app/03-api-reference/07-adapters/06-implementing-ppr-in-an-adapter.md 01-app/03-api-reference/07-adapters/07-runtime-integration.md 01-app/03-api-reference/07-adapters/08-invoking-entrypoints.md 01-app/03-api-reference/07-adapters/09-output-types.md 01-app/03-api-reference/07-adapters/10-routing-information.md 01-app/03-api-reference/07-adapters/11-use-cases.md 01-app/03-api-reference/07-adapters/12-immutable-static-assets.md 01-app/03-api-reference/07-adapters/index.md 01-app/03-api-reference/07-edge.md 01-app/03-api-reference/08-turbopack.md 01-app/03-api-reference/index.md 01-app/04-glossary.md 01-app/index.md 03-architecture/accessibility.md 
+./01-app/01-getting-started/08-caching.md
+./01-app/02-guides/adopting-partial-prefetching.md
+./01-app/02-guides/authentication-with-cache-components.md
+./01-app/02-guides/building.md
+./01-app/02-guides/incremental-static-regeneration-cache-components.md
+./01-app/02-guides/instant-navigation.md
+./01-app/02-guides/keeping-pages-static.md
+./01-app/02-guides/migrating-to-cache-components.md
+./01-app/02-guides/offline-support.md
+./01-app/02-guides/optimizing-prefetching.md
+Bash Read cacheComponents and caching docs
+IN
+cd "f:/assignment/ar-manager-ca-it-main/node_modules/next/dist/docs/01-app" && cat 03-api-reference/05-config/01-next-config-js/cacheComponents.md 03-api-reference/05-config/01-next-config-js/partialPrefetching.md 01-getting-started/08-caching.md | head -500
+
+OUT
+---
+title: cacheComponents
+description: Learn how to enable the cacheComponents flag in Next.js.
+related:
+  links:
+    - app/getting-started/caching
+    - app/guides/incremental-static-regeneration-cache-components
+    - app/api-reference/directives/use-cache
+    - app/api-reference/directives/use-cache-remote
+---
+
+Cache Components enables component and function-level caching using the [`use cache`](/docs/app/api-reference/directives/use-cache) directive. Data fetching is dynamic by default, and you choose what to cache at the page, component, or function level. Next.js prerenders a static HTML shell that is served immediately while dynamic content streams in when ready, letting you mix static and dynamic content within a single route.
+
+## Usage
+
+To enable the `cacheComponents` flag, set it to `true` in your `next.config.ts` file, together with [`partialPrefetching`](/docs/app/api-reference/config/next-config-js/partialPrefetching):
+
+```ts filename="next.config.ts"
+import type { NextConfig } from 'next'
+
+const nextConfig: NextConfig = {
+  cacheComponents: true,
+  partialPrefetching: true,
+}
+
+export default nextConfig
+```
+
+Set `partialPrefetching` explicitly. Leaving it unset logs a warning, because the first release of Cache Components did not include Partial Prefetching. Set it to `false` only while [migrating an app that adopted Cache Components before Partial Prefetching](/docs/app/guides/adopting-partial-prefetching). Both features will be enabled everywhere in the next major release, and the options will be removed.
+
+> **Good to know**: Cache Components requires the Node.js runtime and does not support the [`runtime` route segment config](/docs/app/api-reference/file-conventions/route-segment-config/runtime). Remove any `runtime` export, including `runtime = 'nodejs'` and the deprecated `runtime = 'edge'`. Other server-side JavaScript runtimes are not guaranteed to work. See [Migrating to Cache Components](/docs/app/guides/migrating-to-cache-components#runtime--edge).
+
+When `cacheComponents` is enabled, you can use the following cache functions and configurations:
+
+- The [`use cache` directive](/docs/app/api-reference/directives/use-cache)
+- The [`cacheLife` function](/docs/app/api-reference/config/next-config-js/cacheLife) with `use cache`
+- The [`cacheTag` function](/docs/app/api-reference/functions/cacheTag)
+
+> **Good to know**: If you used `experimental.useCache` or `experimental.dynamicIO`, migrate using the [Version 16 upgrade guide](/docs/app/guides/upgrading/version-16#experimentaldynamicio-and-experimentalusecache). To migrate route segment configs and other caching patterns, see [Migrating to Cache Components](/docs/app/guides/migrating-to-cache-components).
+
+Additionally, `cacheComponents` implements **[Partial Prerendering (PPR)](/docs/app/glossary#partial-prerendering-ppr)** as the default behavior in the App Router. This means the `experimental.ppr` configuration flag and the `experimental_ppr` route segment configuration are no longer necessary and have been removed.
+
+Read [Prerendering](/docs/app/getting-started/caching#prerendering) for how the static shell and streaming fit together.
+
+> **Good to know**: If you used experimental PPR in Next.js 15, refer to the [Partial Prerendering (PPR)](/docs/app/guides/upgrading/version-16#partial-prerendering-ppr) section of the Version 16 upgrade guide when migrating.
+
+## Navigation with Activity
+
+When `cacheComponents` is enabled, Next.js uses React's [`<Activity>`](https://react.dev/reference/react/Activity) component to preserve component state during client-side navigation.
+
+Rather than unmounting the previous route when you navigate away, Next.js sets the Activity mode to [`"hidden"`](https://react.dev/reference/react/Activity#activity). This means:
+
+- Component state is preserved when navigating between routes
+- When you navigate back, the previous route reappears with its state intact
+- Effects are cleaned up when a route is hidden, and recreated when it becomes visible again
+
+This behavior improves the navigation experience by maintaining UI state (form inputs, or expanded sections) when users navigate back and forth between routes.
+
+> **Good to know**: Next.js uses heuristics to keep a few recently visited routes `"hidden"`, while older routes are removed from the DOM to prevent excessive growth.
+
+Some UI patterns behave differently when components stay mounted instead of unmounting. See the [Preserving UI state guide](/docs/app/guides/preserving-ui-state) for handling common patterns like dropdowns, dialogs, and testing.
+
+## Version History
+
+| Version | Change                                                                                                                                                                                                                    |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 16.0.0  | `cacheComponents` stabilized and moved from `experimental.cacheComponents` to the top-level `cacheComponents` option. This flag controls the `ppr`, `useCache`, and `dynamicIO` flags as a single, unified configuration. |
+---
+title: partialPrefetching
+description: Configure the default link prefetch behavior to fetch only the static parts of each route.
+related:
+  title: Related
+  description: View related API references and guides.
+  links:
+    - app/api-reference/config/next-config-js/cacheComponents
+    - app/api-reference/file-conventions/route-segment-config/prefetch
+    - app/api-reference/components/link
+    - app/guides/optimizing-prefetching
+---
+
+`partialPrefetching` enables Partial Prefetching at the app level. The framework prefetches the static parts of each route by default; set `prefetch={true}` on individual links to use [per-link prefetching](/docs/app/guides/optimizing-prefetching) and fetch more.
+
+## Usage
+
+```ts filename="next.config.ts" highlight={5} switcher
+import type { NextConfig } from 'next'
+
+const nextConfig: NextConfig = {
+  cacheComponents: true,
+  partialPrefetching: true,
+}
+
+export default nextConfig
+```
+
+```js filename="next.config.js" highlight={3} switcher
+module.exports = {
+  cacheComponents: true,
+  partialPrefetching: true,
+}
+```
+
+`partialPrefetching` requires [`cacheComponents`](/docs/app/api-reference/config/next-config-js/cacheComponents). Without it, `next dev` and `next build` throw at config validation.
+
+## Reference
+
+| Value   | Description                                                                                                            |
+| ------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `true`  | Enables Partial Prefetching across the app.                                                                            |
+| `false` | Keeps the previous prefetch behavior, for apps that adopted Cache Components before Partial Prefetching was available. |
+
+Leaving the option unset behaves like `false` and logs a warning when `cacheComponents` is enabled. Both features will be enabled everywhere in the next major release, and the options will be removed.
+
+## How prefetches resolve
+
+Before Partial Prefetching, Next.js prefetched per visible link: a page with N links to N routes produced ~N route prefetches as those links entered the viewport.
+
+With `partialPrefetching: true`, Next.js prefetches one reusable [App Shell](/docs/app/glossary#app-shell) per route instead. The App Shell contains rendered output that does not depend on a link's URL. URL-specific content, including content that depends on `params` or `searchParams`, resolves after navigation by default. App Shells are cached on the client, so links to the same route reuse one prefetch.
+
+The pattern is similar to per-route code splitting in single-page apps: one artifact per route, shared by every link that points to it.
+
+> **Good to know**: Routes that read `cookies()` or `headers()` produce an App Shell that includes session data. The framework auto-detects this and caches the shell per session on the client.
+
+A link can ask for more than the App Shell with [`<Link prefetch={true}>`](/docs/app/api-reference/components/link#prefetch). The prefetch also resolves URL data like `params`, `searchParams`, and the full URL, and the cached content behind it. See [Optimizing prefetching](/docs/app/guides/optimizing-prefetching).
+
+> **Good to know**: If you use `<Link prefetch={true}>` to a route that hasn't opted into Partial Prefetching, a dev console error suggests enabling `partialPrefetching` app-wide or `prefetch = 'partial'` on the segment. The [dev warning Insight](/docs/messages/instant-link-prefetch-partial) covers each fix in detail.
+
+## Per-segment overrides
+
+A segment that exports an explicit [`prefetch`](/docs/app/api-reference/file-conventions/route-segment-config/prefetch) value overrides the app-level default for that route.
+
+## Version History
+
+| Version | Change                                                                     |
+| ------- | -------------------------------------------------------------------------- |
+| 16.3.0  | `partialPrefetching` introduced. Requires `cacheComponents` to be enabled. |
+---
+title: Caching
+description: Learn how to cache data and UI in Next.js
+related:
+  title: Next Steps
+  description: Learn more about revalidation and the APIs mentioned on this page.
+  links:
+    - app/getting-started/revalidating
+    - app/api-reference/directives/use-cache
+    - app/api-reference/config/next-config-js/cacheComponents
+    - app/guides/instant-navigation
+---
+
+> This page covers caching with [Cache Components](/docs/app/api-reference/config/next-config-js/cacheComponents), enabled by setting [`cacheComponents: true`](/docs/app/api-reference/config/next-config-js/cacheComponents) in your `next.config.ts` file. If you're not using Cache Components, see the [Caching and Revalidating (Previous Model)](/docs/app/guides/caching-without-cache-components) guide.
+
+Caching is a technique for storing the result of data fetching and other computations so that future requests for the same data can be served faster, without doing the work again.
+
+## Enabling Cache Components
+
+New App Router apps created with the recommended [`create-next-app`](/docs/app/api-reference/cli/create-next-app) defaults already have Cache Components and Partial Prefetching enabled.
+
+To enable it in an existing or manually created app, add the [`cacheComponents`](/docs/app/api-reference/config/next-config-js/cacheComponents) and [`partialPrefetching`](/docs/app/api-reference/config/next-config-js/partialPrefetching) options to your Next config file:
+
+```ts filename="next.config.ts" switcher
+import type { NextConfig } from 'next'
+
+const nextConfig: NextConfig = {
+  cacheComponents: true,
+  partialPrefetching: true,
+}
+
+export default nextConfig
+```
+
+```js filename="next.config.js" switcher
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  cacheComponents: true,
+  partialPrefetching: true,
+}
+
+module.exports = nextConfig
+```
+
+Set `partialPrefetching` explicitly. Leaving it unset logs a warning, because the first release of Cache Components did not include Partial Prefetching. Set it to `false` only while [migrating an app that adopted Cache Components before Partial Prefetching](/docs/app/guides/adopting-partial-prefetching). Both features will be enabled everywhere in the next major release, and the options will be removed.
+
+> **Good to know:** When Cache Components is enabled, `GET` Route Handlers follow the same prerendering model as pages. See [Route Handlers with Cache Components](/docs/app/getting-started/route-handlers#with-cache-components) for details.
+
+## Usage
+
+The [`use cache`](/docs/app/api-reference/directives/use-cache) directive caches the return value of async functions and components. You can apply it at two levels:
+
+- **Data-level**: Cache a function that fetches or computes data (e.g., `getProducts()`, `getUser(id)`)
+- **UI-level**: Cache an entire component or page (e.g., `async function BlogPosts()`)
+
+A cache directive gives a result a lifetime, which Next.js uses for time-based revalidation and rendering optimizations. For on-demand revalidation after a mutation, see [Revalidating](/docs/app/getting-started/revalidating). See [Prerendering](#prerendering) for how cached results become part of the static shell and may be included in a [prefetch](#prefetching).
+
+> **Good to know:** We recommend pairing every cache directive with a [`cacheLife`](/docs/app/api-reference/functions/cacheLife). Without one, the implicit `default` profile applies.
+
+Arguments and any values captured from parent scopes automatically become part of the [cache key](/docs/app/api-reference/directives/use-cache#cache-keys), which means different inputs will produce separate cache entries. See [cache output](/docs/app/api-reference/directives/use-cache#cache-output) for what an entry holds, and [serialization requirements and constraints](/docs/app/api-reference/directives/use-cache#constraints) for details on what can be cached and how arguments work.
+
+### Data-level caching
+
+To cache an asynchronous function that fetches data, add the `use cache` directive at the top of the function body:
+
+```tsx filename="app/lib/data.ts" highlight={1,4,5}
+import { cacheLife } from 'next/cache'
+
+export async function getUsers() {
+  'use cache'
+  cacheLife('hours')
+  return db.query('SELECT * FROM users')
+}
+```
+
+Data-level caching is useful when the same data is used across multiple components, or when you want to cache the data independently from the UI.
+
+### UI-level caching
+
+To cache an entire component, page, or layout, add the `use cache` directive at the top of the component or page body:
+
+```tsx filename="app/page.tsx" highlight={1,4,5}
+import { cacheLife } from 'next/cache'
+
+export default async function Page() {
+  'use cache'
+  cacheLife('hours')
+
+  const users = await db.query('SELECT * FROM users')
+
+  return (
+    <ul>
+      {users.map((user) => (
+        <li key={user.id}>{user.name}</li>
+      ))}
+    </ul>
+  )
+}
+```
+
+> If you add "`use cache`" at the top of a file, all exported functions in the file will be cached.
+
+### Streaming uncached data
+
+For components that fetch data from an asynchronous source such as an API, a database, or any other async operation, and require fresh data on every request, do not use `"use cache"`.
+
+Instead, wrap the component in [`<Suspense>`](https://react.dev/reference/react/Suspense) and provide a fallback UI. The fallback ships with the prerendered shell while the async work runs at request time.
+
+```tsx filename="page.tsx"
+import { Suspense } from 'react'
+
+async function LatestPosts() {
+  const data = await fetch('https://api.example.com/posts')
+  const posts = await data.json()
+  return (
+    <ul>
+      {posts.map((post) => (
+        <li key={post.id}>{post.title}</li>
+      ))}
+    </ul>
+  )
+}
+
+export default function Page() {
+  return (
+    <>
+      <h1>My Blog</h1>
+      <Suspense fallback={<p>Loading posts...</p>}>
+        <LatestPosts />
+      </Suspense>
+    </>
+  )
+}
+```
+
+For example, `<p>Loading posts...</p>` is included in the static shell, and the posts stream in at request time.
+
+Without a `<Suspense>` boundary around the uncached read, the dev overlay surfaces the **blocking-route** insight with this fix:
+
+<FixCardGrid>
+  <FixCard
+    group="stream"
+    title="Wrap in or move into Suspense"
+    href="/docs/messages/blocking-prerender-dynamic#wrap-in-or-move-into-suspense"
+    snippets={[
+      { text: '<Suspense fallback={…}>', highlight: true },
+      { text: '  <DataChild />' },
+      { text: '</Suspense>', highlight: true },
+    ]}
+  />
+</FixCardGrid>
+
+> **Good to know:** Each fix card links to a detailed walkthrough with patterns, code samples, and trade-offs. Click a card to dive in.
+
+{/* xref to the sync io section - that section should also emphasize that these are not random or timestamp sync invocations, in the referenced section */}
+`<Suspense>` provides a fallback UI while async work completes, but it does not itself opt a component into dynamic rendering. If a component only performs synchronous work, it will complete during prerendering regardless of whether it is wrapped in `<Suspense>`.
+
+## Working with runtime APIs
+
+Runtime APIs require information that is only available when a user makes a request. These include:
+
+- [`cookies`](/docs/app/api-reference/functions/cookies) - User's cookie data
+- [`headers`](/docs/app/api-reference/functions/headers) - Request headers
+- [`searchParams`](/docs/app/api-reference/file-conventions/page#searchparams-optional) - URL query parameters
+- [`params`](/docs/app/api-reference/file-conventions/page#params-optional) - Dynamic route parameters. Use [`generateStaticParams`](/docs/app/api-reference/functions/generate-static-params) to prerender specific values at build time, or [ISR with Cache Components](/docs/app/guides/incremental-static-regeneration-cache-components) to serve an [App Shell](/docs/app/glossary#app-shell) while unknown params resolve in the background.
+
+Components that access runtime APIs should be wrapped in `<Suspense>`:
+
+```tsx filename="page.tsx"
+import { cookies } from 'next/headers'
+import { Suspense } from 'react'
+
+async function UserGreeting() {
+  const cookieStore = await cookies()
+  const theme = cookieStore.get('theme')?.value || 'light'
+  return <p>Your theme: {theme}</p>
+}
+
+export default function Page() {
+  return (
+    <>
+      <h1>Dashboard</h1>
+      <Suspense fallback={<p>Loading...</p>}>
+        <UserGreeting />
+      </Suspense>
+    </>
+  )
+}
+```
+
+A runtime API access without `<Suspense>` surfaces the same **blocking-route** insight in the dev overlay, with the same fix:
+
+<FixCardGrid>
+  <FixCard
+    group="stream"
+    title="Wrap in or move into Suspense"
+    href="/docs/messages/blocking-prerender-dynamic#wrap-in-or-move-into-suspense"
+    snippets={[
+      { text: '<Suspense fallback={…}>', highlight: true },
+      { text: '  <DataChild />' },
+      { text: '</Suspense>', highlight: true },
+    ]}
+  />
+</FixCardGrid>
+
+Runtime-dependent data can still be given a cache lifetime with [`"use cache: private"`](/docs/app/api-reference/directives/use-cache-private), another variant that ships with Cache Components. It gives a lifetime to a function that reads cookies, headers, or `searchParams` directly, so it can be included in a [prefetch](#prefetching).
+
+The following section shows an alternative to `use cache: private`: extracting a runtime value and passing it to a shared cached function.
+
+### Passing runtime values to cached functions
+
+You can extract values from runtime APIs and pass them as arguments to cached functions:
+
+```tsx filename="app/profile/page.tsx"
+import { cookies } from 'next/headers'
+import { Suspense } from 'react'
+
+export default function Page() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <ProfileContent />
+    </Suspense>
+  )
+}
+
+// Component (not cached) reads runtime data
+async function ProfileContent() {
+  const session = (await cookies()).get('session')?.value
+  return <CachedContent sessionId={session} />
+}
+
+// Cached component receives extracted value as a prop
+async function CachedContent({ sessionId }: { sessionId: string }) {
+  'use cache'
+  // sessionId becomes part of the cache key
+  const data = await fetchUserData(sessionId)
+  return <div>{data}</div>
+}
+```
+
+At request time, `<CachedContent />` executes if no matching cache entry is found, and stores the result for future requests with the same `sessionId`.
+
+> **Good to know:** Because `<CachedContent />` is gated behind request data, it isn't added to the prerendered static shell. At runtime it's cached [in-memory](/docs/app/api-reference/directives/use-cache#runtime-caching-considerations) by default, which doesn't persist across serverless requests, so it may re-evaluate on each request. Reach for [`'use cache: remote'`](/docs/app/api-reference/directives/use-cache-remote) for durable, shared caching.
+
+With this pattern, [prefetching](#prefetching) can prerender `<CachedContent />` with the user's actual session during a client transition and have the result ready before the click. This works even when server-side entries rarely survive between requests, because the lifetime you assign is what lets the result join the prefetch, where the client treats it as fresh for its [`cacheLife`](/docs/app/api-reference/functions/cacheLife) `stale` window.
+
+## Static, cached, and streaming
+
+Here's a complete example showing static content, cached dynamic content, and streaming dynamic content working together on a single page:
+
+```tsx filename="app/blog/page.tsx"
+import { Suspense } from 'react'
+import { cookies } from 'next/headers'
+import { cacheLife, cacheTag } from 'next/cache'
+import Link from 'next/link'
+
+export default function BlogPage() {
+  return (
+    <>
+      {/* Static content - prerendered automatically */}
+      <header>
+        <h1>Our Blog</h1>
+        <nav>
+          <Link href="/">Home</Link> | <Link href="/about">About</Link>
+        </nav>
+      </header>
+
+      {/* Cached dynamic content - included in the static shell */}
+      <BlogPosts />
+
+      {/* Runtime dynamic content - streams at request time */}
+      <Suspense fallback={<p>Loading your preferences...</p>}>
+        <UserPreferences />
+      </Suspense>
+    </>
+  )
+}
+
+type Post = { id: string; title: string; author: string; date: string }
+
+// Everyone sees the same blog posts (revalidated every hour)
+async function BlogPosts() {
+  'use cache'
+  cacheLife('hours')
+  cacheTag('posts')
+
+  const res = await fetch('https://api.vercel.app/blog')
+  const posts: Post[] = await res.json()
+
+  return (
+    <section>
+      <h2>Latest Posts</h2>
+      <ul>
+        {posts.map((post) => (
+          <li key={post.id}>
+            <h3>{post.title}</h3>
+            <p>
+              By {post.author} on {post.date}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+// UI that depends on a value stored in cookies
+async function UserPreferences() {
+  const theme = (await cookies()).get('theme')?.value || 'light'
+  const favoriteCategory = (await cookies()).get('category')?.value
+
+  return (
+    <aside>
+      <p>Your theme: {theme}</p>
+      {favoriteCategory && <p>Favorite category: {favoriteCategory}</p>}
+    </aside>
+  )
+}
+```
+
+During prerendering, the header (static) and blog posts (cached with `use cache`) become part of the static shell, along with the fallback UI for user preferences. The UI preferences stored in cookies stream in at request time.
+
+Reading `cookies()` here doesn't opt-in the whole route into dynamic rendering, the way the previous rendering model did. The Suspense boundary provides fallback UI where the runtime access streams, while static and cached content still ship in the initial HTML.
+
+Just as `<Suspense>` contains async access, an **error boundary** contains failures: wrap them around a subtree that might error during rendering. Use [`catchError`](/docs/app/api-reference/functions/catchError) for component-level boundaries, or the [`error.js`](/docs/app/api-reference/file-conventions/error) file convention for route-level boundaries.
+
+As you build, consider that inside [`generateMetadata`](/docs/app/api-reference/functions/generate-metadata#with-cache-components) and [`generateViewport`](/docs/app/api-reference/functions/generate-viewport#with-cache-components), uncached fetches or runtime data access surface the same insights and errors as in your page, guiding you to the rendering you intend. For incremental static regeneration with both known and unknown param values, see [ISR with Cache Components](/docs/app/guides/incremental-static-regeneration-cache-components).
+
+## Random values and timestamps
+
+Operations like `Math.random()`, `Date.now()`, or `crypto.randomUUID()` produce different values each time they execute. Cache Components requires you to explicitly handle these.
+
+> **Good to know:** `performance.now()` is meant for telemetry, so Next.js doesn't treat it as a value to guard. Use it for timing and pass the result to your logger or metrics rather than rendering it.
+
+**To generate unique values per request**, defer to request time by calling [`connection()`](/docs/app/api-reference/functions/connection) before these operations, and wrap the component in `<Suspense>`:
+
+```tsx filename="page.tsx" highlight={1,4-6}
+import { connection } from 'next/server'
+import { Suspense } from 'react'
+
+async function UniqueContent() {
+  await connection()
+  const uuid = crypto.randomUUID()
+  return <p>Request ID: {uuid}</p>
+}
+
+export default function Page() {
+  return (
+    <Suspense fallback={<p>Loading...</p>}>
+      <UniqueContent />
+    </Suspense>
+  )
+}
+```
+
+Alternatively, you can **cache the result** so all users see the same value until revalidation:
+
+```tsx filename="page.tsx"
+export default async function Page() {
+  'use cache'
+  const buildId = crypto.randomUUID()
+  return <p>Build ID: {buildId}</p>
+}
+```
+Every page reading searchParams needs a <Suspense> boundary under Cache Components, so I'm checking the route handler, mutation, forms and page docs next.
+Bash Read route handler and mutation docs
+IN
+cd "f:/assignment/ar-manager-ca-it-main/node_modules/next/dist/docs/01-app" && sed -n '/## With Cache Components/,/^## [A-Z]/p' 01-getting-started/15-route-handlers.md | head -80; echo ======; cat 01-getting-started/07-mutating-data.md | head -330
+
+OUT
+#### With Cache Components
+
+When [Cache Components](/docs/app/getting-started/caching) is enabled, `GET` Route Handlers follow the same model as normal UI routes in your application. They run at request time by default, can be prerendered when they don't access uncached or runtime data, and you can use `use cache` to include uncached data in the static response.
+
+**Static example** - doesn't access uncached or runtime data, so it will be prerendered at build time:
+
+```tsx filename="app/api/project-info/route.ts"
+export async function GET() {
+  return Response.json({
+    projectName: 'Next.js',
+  })
+}
+```
+
+**Dynamic example** - accesses non-deterministic operations. During the build, prerendering stops when `Math.random()` is called, deferring to request-time rendering:
+
+```tsx filename="app/api/random-number/route.ts"
+export async function GET() {
+  return Response.json({
+    randomNumber: Math.random(),
+  })
+}
+```
+
+**Runtime data example** - accesses request-specific data. Prerendering terminates when runtime APIs like `headers()` are called:
+
+```tsx filename="app/api/user-agent/route.ts"
+import { headers } from 'next/headers'
+
+export async function GET() {
+  const headersList = await headers()
+  const userAgent = headersList.get('user-agent')
+
+  return Response.json({ userAgent })
+}
+```
+
+> **Good to know**: Prerendering stops if the `GET` handler accesses network requests, database queries, async file system operations, request object properties (like `req.url`, `request.headers`, `request.cookies`, `request.body`), runtime APIs like [`cookies()`](/docs/app/api-reference/functions/cookies), [`headers()`](/docs/app/api-reference/functions/headers), [`connection()`](/docs/app/api-reference/functions/connection), or non-deterministic operations.
+
+**Cached example** - accesses uncached data (database query) but caches it with `use cache`, allowing it to be included in the prerendered response:
+
+```tsx filename="app/api/products/route.ts"
+import { cacheLife } from 'next/cache'
+
+export async function GET() {
+  const products = await getProducts()
+  return Response.json(products)
+}
+
+async function getProducts() {
+  'use cache'
+  cacheLife('hours')
+
+  return await db.query('SELECT * FROM products')
+}
+```
+
+> **Good to know**: `use cache` cannot be used directly inside a Route Handler body; extract it to a helper function. Cached responses revalidate according to `cacheLife` when a new request arrives.
+
+### Special Route Handlers
+
+Special Route Handlers like [`sitemap.ts`](/docs/app/api-reference/file-conventions/metadata/sitemap), [`opengraph-image.tsx`](/docs/app/api-reference/file-conventions/metadata/opengraph-image), and [`icon.tsx`](/docs/app/api-reference/file-conventions/metadata/app-icons), and other [metadata files](/docs/app/api-reference/file-conventions/metadata) remain static by default unless they use Request-time APIs or dynamic config options.
+
+### Route Resolution
+
+You can consider a `route` the lowest level routing primitive.
+
+- They **do not** participate in layouts or client-side navigations like `page`.
+- There **cannot** be a `route.js` file at the same route as `page.js`.
+
+| Page                 | Route              | Result                       |
+| -------------------- | ------------------ | ---------------------------- |
+| `app/page.js`        | `app/route.js`     | <Cross size={18} /> Conflict |
+| `app/page.js`        | `app/api/route.js` | <Check size={18} /> Valid    |
+| `app/[user]/page.js` | `app/api/route.js` | <Check size={18} /> Valid    |
+
+Each `route.js` or `page.js` file takes over all HTTP verbs for that route.
+
+```ts filename="app/page.ts" switcher
+export default function Page() {
+======
+---
+title: Mutating Data
+description: Learn how to mutate data using Server Functions and Server Actions in Next.js.
+related:
+  title: Next steps
+  description: Learn more about Server Actions and the APIs mentioned in this page.
+  links:
+    - app/guides/server-actions
+    - app/api-reference/functions/revalidatePath
+    - app/api-reference/functions/revalidateTag
+    - app/api-reference/functions/redirect
+---
+
+You can mutate data in Next.js using [React Server Functions](https://react.dev/reference/rsc/server-functions). This page will go through how you can [create](#creating-server-functions) and [invoke](#invoking-server-functions) Server Functions. For Next.js-specific behaviors (single-roundtrip response, sequential dispatch, security, deployment), see [Server Actions and Mutations](/docs/app/guides/server-actions).
+
+## What are Server Functions?
+
+A **Server Function** is an asynchronous function that runs on the server. You can call them from the client through a network request, which is why they must be asynchronous.
+
+In an `action` or mutation context, they are also called **Server Actions**.
+
+By convention, a Server Action is an async function used with [`startTransition`](https://react.dev/reference/react/startTransition). This happens automatically when the function is:
+
+- Passed to a `<form>` using the `action` prop.
+- Passed to a `<button>` using the `formAction` prop.
+
+When an action is invoked, Next.js can return both the updated UI and new data in a single server roundtrip.
+
+Behind the scenes, actions use the `POST` method, and only this HTTP method can invoke them.
+
+> [!WARNING]
+> Server Functions are reachable via direct POST requests, not just through your application's UI. Always verify authentication and authorization inside every Server Function. See the [Data Security guide](/docs/app/guides/data-security#authentication-and-authorization) for recommended patterns.
+
+> **Good to know:** A Server Action is a Server Function used in a specific way (for handling form submissions and mutations). Server Function is the broader term.
+
+## Creating Server Functions
+
+A Server Function can be defined by using the [`use server`](https://react.dev/reference/rsc/use-server) directive. You can place the directive at the top of an **asynchronous** function to mark the function as a Server Function, or at the top of a separate file to mark all exports of that file.
+
+```ts filename="app/lib/actions.ts" switcher
+import { auth } from '@/lib/auth'
+
+export async function createPost(formData: FormData) {
+  'use server'
+  const session = await auth()
+  if (!session?.user) {
+    throw new Error('Unauthorized')
+  }
+
+  const title = formData.get('title')
+  const content = formData.get('content')
+
+  // Mutate data
+  // Revalidate cache
+}
+
+export async function deletePost(formData: FormData) {
+  'use server'
+  const session = await auth()
+  if (!session?.user) {
+    throw new Error('Unauthorized')
+  }
+
+  const id = formData.get('id')
+
+  // Verify the user owns this resource before deleting
+  // Mutate data
+  // Revalidate cache
+}
+```
+
+```js filename="app/lib/actions.js" switcher
+import { auth } from '@/lib/auth'
+
+export async function createPost(formData) {
+  'use server'
+  const session = await auth()
+  if (!session?.user) {
+    throw new Error('Unauthorized')
+  }
+
+  const title = formData.get('title')
+  const content = formData.get('content')
+
+  // Mutate data
+  // Revalidate cache
+}
+
+export async function deletePost(formData) {
+  'use server'
+  const session = await auth()
+  if (!session?.user) {
+    throw new Error('Unauthorized')
+  }
+
+  const id = formData.get('id')
+
+  // Verify the user owns this resource before deleting
+  // Mutate data
+  // Revalidate cache
+}
+```
+
+### Server Components
+
+Server Functions can be inlined in Server Components by adding the `"use server"` directive to the top of the function body:
+
+```tsx filename="app/page.tsx" switcher
+export default function Page() {
+  // Server Action
+  async function createPost(formData: FormData) {
+    'use server'
+    // ...
+  }
+
+  return <></>
+}
+```
+
+```jsx filename="app/page.js" switcher
+export default function Page() {
+  // Server Action
+  async function createPost(formData) {
+    'use server'
+    // ...
+  }
+
+  return <></>
+}
+```
+
+> **Good to know:** Server Components support progressive enhancement by default, meaning forms that call Server Actions will be submitted even if JavaScript hasn't loaded yet or is disabled.
+
+### Client Components
+
+It's not possible to define Server Functions in Client Components. However, you can invoke them in Client Components by importing them from a file that has the `"use server"` directive at the top of it:
+
+```ts filename="app/actions.ts" switcher
+'use server'
+
+export async function createPost() {}
+```
+
+```js filename="app/actions.js" switcher
+'use server'
+
+export async function createPost() {}
+```
+
+```tsx filename="app/ui/button.tsx" switcher
+'use client'
+
+import { createPost } from '@/app/actions'
+
+export function Button() {
+  return <button formAction={createPost}>Create</button>
+}
+```
+
+```jsx filename="app/ui/button.js" switcher
+'use client'
+
+import { createPost } from '@/app/actions'
+
+export function Button() {
+  return <button formAction={createPost}>Create</button>
+}
+```
+
+> **Good to know:** In Client Components, forms invoking Server Actions will queue submissions if JavaScript isn't loaded yet, and will be prioritized for hydration. After hydration, the browser does not refresh on form submission.
+
+### Passing actions as props
+
+You can also pass an action to a Client Component as a prop:
+
+```jsx
+<ClientComponent updateItemAction={updateItem} />
+```
+
+```tsx filename="app/client-component.tsx" switcher
+'use client'
+
+export default function ClientComponent({
+  updateItemAction,
+}: {
+  updateItemAction: (formData: FormData) => void
+}) {
+  return <form action={updateItemAction}>{/* ... */}</form>
+}
+```
+
+```jsx filename="app/client-component.js" switcher
+'use client'
+
+export default function ClientComponent({ updateItemAction }) {
+  return <form action={updateItemAction}>{/* ... */}</form>
+}
+```
+
+## Invoking Server Functions
+
+There are two main ways you can invoke a Server Function:
+
+1. [Forms](#forms) in Server and Client Components
+2. [Event Handlers](#event-handlers) and [useEffect](#useeffect) in Client Components
+
+> **Good to know:** Server Functions are designed for server-side mutations. The client dispatches and awaits them one at a time. See [Sequential dispatch on the client](/docs/app/guides/server-actions#sequential-dispatch-on-the-client). If you need parallel data fetching, use [data fetching](/docs/app/getting-started/fetching-data#server-components) in Server Components, or perform parallel work inside a single Server Function or [Route Handler](/docs/app/guides/backend-for-frontend#manipulating-data).
+
+### Forms
+
+React extends the HTML [`<form>`](https://react.dev/reference/react-dom/components/form) element to allow a Server Function to be invoked with the HTML `action` prop.
+
+When invoked in a form, the function automatically receives the [`FormData`](https://developer.mozilla.org/docs/Web/API/FormData/FormData) object. You can extract the data using the native [`FormData` methods](https://developer.mozilla.org/en-US/docs/Web/API/FormData#instance_methods):
+
+```tsx filename="app/ui/form.tsx" switcher
+import { createPost } from '@/app/actions'
+
+export function Form() {
+  return (
+    <form action={createPost}>
+      <input type="text" name="title" />
+      <input type="text" name="content" />
+      <button type="submit">Create</button>
+    </form>
+  )
+}
+```
+
+```jsx filename="app/ui/form.js" switcher
+import { createPost } from '@/app/actions'
+
+export function Form() {
+  return (
+    <form action={createPost}>
+      <input type="text" name="title" />
+      <input type="text" name="content" />
+      <button type="submit">Create</button>
+    </form>
+  )
+}
+```
+
+```ts filename="app/actions.ts" switcher
+'use server'
+
+import { auth } from '@/lib/auth'
+
+export async function createPost(formData: FormData) {
+  const session = await auth()
+  if (!session?.user) {
+    throw new Error('Unauthorized')
+  }
+
+  const title = formData.get('title')
+  const content = formData.get('content')
+
+  // Mutate data
+  // Revalidate cache
+}
+```
+
+```js filename="app/actions.js" switcher
+'use server'
+
+import { auth } from '@/lib/auth'
+
+export async function createPost(formData) {
+  const session = await auth()
+  if (!session?.user) {
+    throw new Error('Unauthorized')
+  }
+
+  const title = formData.get('title')
+  const content = formData.get('content')
+
+  // Mutate data
+  // Revalidate cache
+}
+```
+
+### Event Handlers
+
+You can invoke a Server Function in a Client Component by using event handlers such as `onClick`.
+
+```tsx filename="app/like-button.tsx" switcher
+'use client'
+
+import { incrementLike } from './actions'
+import { useState } from 'react'
+
+export default function LikeButton({ initialLikes }: { initialLikes: number }) {
+  const [likes, setLikes] = useState(initialLikes)
+
+  return (
+    <>
+      <p>Total Likes: {likes}</p>
+      <button
+        onClick={async () => {
+          const updatedLikes = await incrementLike()
+          setLikes(updatedLikes)
+        }}
+      >
+        Like
+      </button>
+    </>
+  )
+}
+```
+
+```jsx filename="app/like-button.js" switcher
+'use client'
+
+import { incrementLike } from './actions'
+import { useState } from 'react'
+
+export default function LikeButton({ initialLikes }) {
+  const [likes, setLikes] = useState(initialLikes)
+
+  return (
+    <>
+      <p>Total Likes: {likes}</p>
+      <button
+        onClick={async () => {
+          const updatedLikes = await incrementLike()
+          setLikes(updatedLikes)
+        }}
+      >
+        Like
+      </button>
+    </>
+Bash Read more mutation, revalidatePath, page docs
+IN
+cd "f:/assignment/ar-manager-ca-it-main/node_modules/next/dist/docs/01-app" && sed -n 330,600p 01-getting-started/07-mutating-data.md | grep -v '```js' ; echo =====; sed -n '1,200p' 03-api-reference/04-functions/revalidatePath.md | head -120; echo ====; grep -n "searchParams" 03-api-reference/03-file-conventions/page.md | head -30
+
+OUT
+    </>
+  )
+}
+```
+
+## Examples
+
+### Showing a pending state
+
+While executing a Server Function, you can show a loading indicator with React's [`useActionState`](https://react.dev/reference/react/useActionState) hook. This hook returns a `pending` boolean:
+
+```tsx filename="app/ui/button.tsx" switcher
+'use client'
+
+import { useActionState, startTransition } from 'react'
+import { createPost } from '@/app/actions'
+import { LoadingSpinner } from '@/app/ui/loading-spinner'
+
+export function Button() {
+  const [state, action, pending] = useActionState(createPost, false)
+
+  return (
+    <button onClick={() => startTransition(action)}>
+      {pending ? <LoadingSpinner /> : 'Create Post'}
+    </button>
+  )
+}
+```
+
+'use client'
+
+import { useActionState, startTransition } from 'react'
+import { createPost } from '@/app/actions'
+import { LoadingSpinner } from '@/app/ui/loading-spinner'
+
+export function Button() {
+  const [state, action, pending] = useActionState(createPost, false)
+
+  return (
+    <button onClick={() => startTransition(action)}>
+      {pending ? <LoadingSpinner /> : 'Create Post'}
+    </button>
+  )
+}
+```
+
+See the [Building interactive apps](/docs/app/guides/interactive-apps) guide for a deeper walkthrough of responsive interactions, including pending feedback, optimistic UI, transitions, and error handling.
+
+> **Good to know**: With the **experimental** [`useOffline`](/docs/app/guides/offline-support) config enabled, a Server Action interrupted by a connectivity drop stays pending and completes when the network returns.
+
+### Refresh data
+
+After a mutation, you may want to refresh the current page to show the latest data. You can do this by calling [`refresh`](/docs/app/api-reference/functions/refresh) from `next/cache` in a Server Action:
+
+```ts filename="app/lib/actions.ts" switcher
+'use server'
+
+import { auth } from '@/lib/auth'
+import { refresh } from 'next/cache'
+
+export async function updatePost(formData: FormData) {
+  const session = await auth()
+  if (!session?.user) {
+    throw new Error('Unauthorized')
+  }
+  // Mutate data
+  // ...
+
+  refresh()
+}
+```
+
+'use server'
+
+import { auth } from '@/lib/auth'
+import { refresh } from 'next/cache'
+
+export async function updatePost(formData) {
+  const session = await auth()
+  if (!session?.user) {
+    throw new Error('Unauthorized')
+  }
+  // Mutate data
+  // ...
+
+  refresh()
+}
+```
+
+This refreshes the client router, ensuring the UI reflects the latest state. The `refresh()` function does not revalidate tagged data. To revalidate tagged data, use [`updateTag`](/docs/app/api-reference/functions/updateTag) or [`revalidateTag`](/docs/app/api-reference/functions/revalidateTag) instead.
+
+### Revalidate data
+
+After performing a mutation, you can revalidate the Next.js cache and show the updated data by calling [`revalidatePath`](/docs/app/api-reference/functions/revalidatePath) or [`revalidateTag`](/docs/app/api-reference/functions/revalidateTag) within the Server Function:
+
+```ts filename="app/lib/actions.ts" switcher
+import { auth } from '@/lib/auth'
+import { revalidatePath } from 'next/cache'
+
+export async function createPost(formData: FormData) {
+  'use server'
+  const session = await auth()
+  if (!session?.user) {
+    throw new Error('Unauthorized')
+  }
+  // Mutate data
+  // ...
+
+  revalidatePath('/posts')
+}
+```
+
+import { auth } from '@/lib/auth'
+import { revalidatePath } from 'next/cache'
+
+export async function createPost(formData) {
+  'use server'
+  const session = await auth()
+  if (!session?.user) {
+    throw new Error('Unauthorized')
+  }
+  // Mutate data
+  // ...
+  revalidatePath('/posts')
+}
+```
+
+### Redirect after a mutation
+
+You may want to redirect the user to a different page after a mutation. You can do this by calling [`redirect`](/docs/app/api-reference/functions/redirect) within the Server Function.
+
+```ts filename="app/lib/actions.ts" switcher
+'use server'
+
+import { auth } from '@/lib/auth'
+import { revalidatePath } from 'next/cache'
+import { redirect } from 'next/navigation'
+
+export async function createPost(formData: FormData) {
+  const session = await auth()
+  if (!session?.user) {
+    throw new Error('Unauthorized')
+  }
+  // Mutate data
+  // ...
+
+  revalidatePath('/posts')
+  redirect('/posts')
+}
+```
+
+'use server'
+
+import { auth } from '@/lib/auth'
+import { revalidatePath } from 'next/cache'
+import { redirect } from 'next/navigation'
+
+export async function createPost(formData) {
+  const session = await auth()
+  if (!session?.user) {
+    throw new Error('Unauthorized')
+  }
+  // Mutate data
+  // ...
+
+  revalidatePath('/posts')
+  redirect('/posts')
+}
+```
+
+Calling `redirect` [throws](/docs/app/api-reference/functions/redirect#behavior) a framework handled control-flow exception. Any code after it won't execute. If you need fresh data, call [`revalidatePath`](/docs/app/api-reference/functions/revalidatePath) or [`revalidateTag`](/docs/app/api-reference/functions/revalidateTag) beforehand.
+
+### Cookies
+
+You can `get`, `set`, and `delete` cookies inside a Server Action using the [`cookies`](/docs/app/api-reference/functions/cookies) API.
+
+When you [set or delete](/docs/app/api-reference/functions/cookies#understanding-cookie-behavior-in-server-functions) a cookie in a Server Action, Next.js re-renders the current page and its layouts on the server so the **UI reflects the new cookie value**.
+
+> **Good to know**: The server update applies to the current React tree, re-rendering, mounting, or unmounting components, as needed. Client state is preserved for re-rendered components, and effects re-run if their dependencies changed.
+
+```ts filename="app/actions.ts" switcher
+'use server'
+
+import { cookies } from 'next/headers'
+
+export async function exampleAction() {
+  const cookieStore = await cookies()
+
+  // Get cookie
+  cookieStore.get('name')?.value
+
+  // Set cookie
+  cookieStore.set('name', 'Delba')
+
+  // Delete cookie
+  cookieStore.delete('name')
+}
+```
+
+'use server'
+
+import { cookies } from 'next/headers'
+
+export async function exampleAction() {
+  // Get cookie
+  const cookieStore = await cookies()
+
+  // Get cookie
+  cookieStore.get('name')?.value
+
+  // Set cookie
+  cookieStore.set('name', 'Delba')
+
+  // Delete cookie
+  cookieStore.delete('name')
+}
+```
+
+### useEffect
+
+You can use the React [`useEffect`](https://react.dev/reference/react/useEffect) hook to invoke a Server Action when the component mounts or a dependency changes. This is useful for mutations that depend on global events or need to be triggered automatically. For example, `onKeyDown` for app shortcuts, an intersection observer hook for infinite scrolling, or when the component mounts to update a view count:
+
+```tsx filename="app/view-count.tsx" switcher
+'use client'
+
+import { incrementViews } from './actions'
+import { useState, useEffect, useTransition } from 'react'
+
+export default function ViewCount({ initialViews }: { initialViews: number }) {
+  const [views, setViews] = useState(initialViews)
+  const [isPending, startTransition] = useTransition()
+
+  useEffect(() => {
+    startTransition(async () => {
+      const updatedViews = await incrementViews()
+      setViews(updatedViews)
+    })
+  }, [])
+
+  // You can use `isPending` to give users feedback
+  return <p>Total Views: {views}</p>
+}
+```
+
+'use client'
+
+import { incrementViews } from './actions'
+import { useState, useEffect, useTransition } from 'react'
+
+export default function ViewCount({ initialViews }) {
+  const [views, setViews] = useState(initialViews)
+  const [isPending, startTransition] = useTransition()
+
+  useEffect(() => {
+    startTransition(async () => {
+      const updatedViews = await incrementViews()
+      setViews(updatedViews)
+    })
+  }, [])
+
+  // You can use `isPending` to give users feedback
+  return <p>Total Views: {views}</p>
+}
+```
+=====
+---
+title: revalidatePath
+description: API Reference for the revalidatePath function.
+related:
+  links:
+    - app/guides/server-actions
+---
+
+`revalidatePath` allows you to invalidate [cached data](/docs/app/getting-started/caching) on-demand for a specific path.
+
+## Usage
+
+`revalidatePath` can be called in Server Functions and Route Handlers.
+
+`revalidatePath` cannot be called in Client Components or Proxy, as it only works in server environments.
+
+> **Good to know**:
+>
+> - **Server Functions**: Updates the UI immediately (if viewing the affected path). Currently, it also causes all previously visited pages to refresh when navigated to again. This behavior is temporary and will be updated in the future to apply only to the specific path.
+> - **Route Handlers**: Marks the path for revalidation. The revalidation is done on the next visit to the specified path. This means calling `revalidatePath` with a dynamic route segment will not immediately trigger many revalidations at once. The invalidation only happens when the path is next visited.
+
+## Parameters
+
+```tsx
+revalidatePath(path: string, type?: 'page' | 'layout'): void;
+```
+
+- `path`: Either a string that represents your route file structure. This can be a literal path like `/product/123`, or a route pattern with dynamic segments like `/product/[slug]`. Do not append `/page` or `/layout`, use the `type` parameter instead. Must not exceed 1024 characters. This value is case-sensitive. You do not need to include a trailing slash, regardless of your [`trailingSlash`](/docs/app/api-reference/config/next-config-js/trailingSlash) config.
+- `type`: (optional) `'page'` or `'layout'` string to change the type of path to revalidate. If `path` contains a dynamic segment, for example `/product/[slug]`, this parameter is required. If `path` is a literal path like `/product/1`, omit `type`.
+
+Use a literal path when you want to refresh a [single page](#revalidating-a-specific-path). Use a route pattern plus `type` to refresh [all matching pages](#revalidating-a-page-path).
+
+## Returns
+
+`revalidatePath` does not return a value.
+
+## What can be invalidated
+
+The path parameter can point to pages, layouts, or route handlers:
+
+- **Pages**: Invalidates the specific page
+- **Layouts**: Invalidates the layout (the `layout.tsx` at that segment), all nested layouts beneath it, and all pages beneath them
+- **Route Handlers**: Invalidates cached data accessed within route handlers. For example `revalidatePath("/api/data")` invalidates this GET handler:
+
+```ts filename="app/api/data/route.ts"
+export async function GET() {
+  const data = await fetch('https://api.vercel.app/blog', {
+    cache: 'force-cache',
+  })
+
+  return Response.json(await data.json())
+}
+```
+
+## Using `revalidatePath` with rewrites
+
+When using [rewrites](/docs/app/api-reference/config/next-config-js/rewrites), you must pass the **destination** path (the actual route file location), not the source path that appears in the browser's address bar.
+
+For example, if you have a rewrite from `/blog` to `/news`:
+
+```js filename="next.config.js"
+module.exports = {
+  async rewrites() {
+    return [
+      {
+        source: '/blog',
+        destination: '/news',
+      },
+    ]
+  },
+}
+```
+
+To revalidate this page, use the destination path:
+
+```ts
+// Correct: use the destination path
+revalidatePath('/news')
+
+// Incorrect: the source path won't match the cache entry
+revalidatePath('/blog')
+```
+
+This is because `revalidatePath` operates on the route file structure, not the URL visible to users. Cache entries are tagged based on which route file renders them.
+
+## Relationship with `revalidateTag` and `updateTag`
+
+`revalidatePath`, [`revalidateTag`](/docs/app/api-reference/functions/revalidateTag) and [`updateTag`](/docs/app/api-reference/functions/updateTag) serve different purposes:
+
+- **`revalidatePath`**: Invalidates a specific page or layout path
+- **`revalidateTag`**: Marks data with specific tags as **stale**. Applies across all pages that use those tags
+- **`updateTag`**: Expires data with specific tags. Applies across all pages that use those tags
+
+When you call `revalidatePath`, only the specified path gets fresh data on the next visit. Other pages that use the same data tags will continue to serve cached data until those specific tags are also revalidated:
+
+```tsx
+// Page A: /blog
+const posts = await fetch('https://api.vercel.app/blog', {
+  next: { tags: ['posts'] },
+})
+
+// Page B: /dashboard
+const recentPosts = await fetch('https://api.vercel.app/blog?limit=5', {
+  next: { tags: ['posts'] },
+})
+```
+
+After calling `revalidatePath('/blog')`:
+
+- **Page A (/blog)**: Shows fresh data (page re-rendered)
+- **Page B (/dashboard)**: Still shows stale data (cache tag 'posts' not invalidated)
+
+Learn about the difference between [`revalidateTag` and `updateTag`](/docs/app/api-reference/functions/updateTag#differences-from-revalidatetag).
+
+### Building revalidation utilities
+
+`revalidatePath` and `updateTag` are complementary primitives that are often used together in utility functions to ensure comprehensive data consistency across your application:
+
+```ts
+'use server'
+====
+11:  searchParams,
+14:  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+21:export default function Page({ params, searchParams }) {
+67:#### `searchParams` (optional)
+73:  searchParams,
+75:  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+77:  const filters = (await searchParams).filters
+82:export default async function Page({ searchParams }) {
+83:  const filters = (await searchParams).filters
+87:Client Component **pages** can also access `searchParams` using React’s [`use`](https://react.dev/reference/react/use) hook:
+94:  searchParams,
+96:  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+98:  const filters = use(searchParams).filters
+106:export default function Page({ searchParams }) {
+107:  const filters = use(searchParams).filters
+111:| Example URL     | `searchParams`                |
+117:- Since the `searchParams` prop is a promise. You must use `async/await` or React's [`use`](https://react.dev/reference/react/use) function to access the values.
+118:  - In version 14 and earlier, `searchParams` was a synchronous prop. To help with backwards compatibility, you can still access it synchronously in Next.js 15, but this behavior will be deprecated in the future.
+119:- `searchParams` is a **[Request-time API](/docs/app/glossary#request-time-apis)** whose values cannot be known ahead of time. Using it will opt the page into **[dynamic rendering](/docs/app/glossary#dynamic-rendering)** at request time.
+120:- With [Cache Components](/docs/app/getting-started/caching), where you access `searchParams` in the component tree determines how much of the page can be prerendered. See [Maximizing the static shell](/docs/app/getting-started/caching#maximizing-the-static-shell).
+121:- `searchParams` is a plain JavaScript object, not a `URLSearchParams` instance.
+125:You can type pages with `PageProps` to get strongly typed `params` and `searchParams` from the route literal. `PageProps` is a globally available helper.
+130:  const query = await props.searchParams
+166:### Handling filtering with `searchParams`
+168:You can use the `searchParams` prop to handle filtering, pagination, or sorting based on the query string of the URL.
+172:  searchParams,
+174:  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+176:  const { page = '1', sort = 'asc', query = '' } = await searchParams
+190:export default async function Page({ searchParams }) {
+191:  const { page = '1', sort = 'asc', query = '' } = await searchParams
+Bash Check loading.tsx and useSearchParams Suspense rules
+IN
+cd "f:/assignment/ar-manager-ca-it-main/node_modules/next/dist/docs/01-app" && grep -rn -i "loading\.\(js\|tsx\)" 01-getting-started/08-caching.md 02-guides/migrating-to-cache-components.md 02-guides/streaming.md | head -15; grep -n -i -A8 "useSearchParams" 03-api-reference/04-functions/use-search-params.md | grep -i -B2 -A8 "suspense\|prerender" | head -60; cat 03-api-reference/04-functions/refresh.md | head -60
+
+OUT
+02-guides/streaming.md:27:- Page-level streaming with `loading.tsx` (skeleton appears instantly, content streams in after ~2s)
+02-guides/streaming.md:59:## Page-level streaming with `loading.js`
+02-guides/streaming.md:61:The simplest way to add streaming is with a `loading.js` file. Place it alongside your `page.js` and Next.js automatically wraps the page content in a `<Suspense>` boundary, using your loading component as the fallback.
+02-guides/streaming.md:64:  alt="loading.js special file"
+02-guides/streaming.md:71:```tsx filename="app/dashboard/loading.tsx" switcher
+02-guides/streaming.md:84:```jsx filename="app/dashboard/loading.js" switcher
+02-guides/streaming.md:97:Behind the scenes, `loading.js` is nested inside `layout.js` and wraps `page.js` in a `<Suspense>` boundary:
+02-guides/streaming.md:100:  alt="loading.js overview"
+02-guides/streaming.md:113:`loading.js` is useful when there's nothing meaningful to show until the page's data resolves. If the page needs to await data before it can render anything, a full-page skeleton is a reasonable fallback.
+02-guides/streaming.md:115:See the [`loading.js` API reference](/docs/app/api-reference/file-conventions/loading) for more details.
+02-guides/streaming.md:371:### When to use `loading.js` vs `<Suspense>`
+02-guides/streaming.md:373:|                | `loading.js`                             | `<Suspense>`                     |
+02-guides/streaming.md:380:Prefer explicit `<Suspense>` boundaries close to the dynamic access. When the prerenderer encounters dynamic work, it walks up the tree looking for the nearest Suspense boundary. If none is found, the build fails with a [blocking route error](/docs/messages/blocking-prerender-dynamic). A `loading.js` high in the tree is a valid boundary, so the framework finds it and stops, but now the entire page falls back to a full-page skeleton instead of streaming granularly.
+02-guides/streaming.md:621:The response body begins streaming when a Suspense fallback renders (for example, a `loading.tsx`) or when a component suspends under a `<Suspense>` boundary. To return a `404`, place `notFound()` before the boundary:
+02-guides/streaming.md:681:You can customize which bots receive blocking metadata with the [`htmlLimitedBots`](/docs/app/api-reference/config/next-config-js/htmlLimitedBots) configuration option. See the [`loading.js` SEO section](/docs/app/api-reference/file-conventions/loading#seo) for more details.
+74:> - `useSearchParams` is a [Client Component](/docs/app/getting-started/server-and-client-components) hook and is **not supported** in [Server Components](/docs/app/getting-started/server-and-client-components) to prevent stale values during [partial rendering](/docs/app/getting-started/linking-and-navigating#client-side-transitions).
+75-> - If you want to fetch data in a Server Component based on search params, it's often a better option to read the [`searchParams` prop](/docs/app/api-reference/file-conventions/page#searchparams-optional) of the corresponding Page. You can then pass it down by props to any component (Server or Client) within that Page.
+76:> - If an application includes the `/pages` directory, `useSearchParams` will return `ReadonlyURLSearchParams | null`. The `null` value is for compatibility during migration since search params cannot be known during prerendering of a page that doesn't use `getServerSideProps`
+77-
+78-## Behavior
+79-
+80-### Prerendering
+81-
+82:If a route is [prerendered](/docs/app/glossary#prerendering), calling `useSearchParams` will cause the Client Component tree up to the closest [`Suspense` boundary](/docs/app/api-reference/file-conventions/loading#examples) to be client-side rendered.
+83-
+84:This allows a part of the route to be prerendered while the dynamic part that uses `useSearchParams` is client-side rendered.
+85-
+86:With [Cache Components](/docs/app/api-reference/config/next-config-js/cacheComponents), the boundary is client-side rendered only when the rest of the route is prerendered. If any component on the route reads request data, such as [`cookies()`](/docs/app/api-reference/functions/cookies), Next.js renders the boundary on the server at request time with the real search params. To keep a component that reads browser-only APIs, such as `sessionStorage`, out of the server render, use [`use(browser())`](/docs/app/guides/single-page-applications#rendering-components-only-in-the-browser) instead of relying on the `useSearchParams` boundary.
+87-
+88:We recommend wrapping the Client Component that uses `useSearchParams` in a `<Suspense/>` boundary. This will allow any Client Components above it to be prerendered and sent as part of initial HTML.
+89-
+90-See [Next.js encountered URL data in a Client Component outside of Suspense](/docs/messages/blocking-prerender-client-hook) for full fix options and trade-offs.
+91-
+92-For example:
+93-
+94-```tsx filename="app/dashboard/search-bar.tsx" switcher
+95-'use client'
+96-
+97:import { useSearchParams } from 'next/navigation'
+98-
+--
+102-  const search = searchParams.get('search')
+103-
+104-  // This will not be logged on the server during prerendering
+105-  console.log(search)
+106-
+107-  return <>Search: {search}</>
+108-}
+--
+114:import { useSearchParams } from 'next/navigation'
+115-
+116-export default function SearchBar() {
+--
+119-  const search = searchParams.get('search')
+120-
+121-  // This will not be logged on the server during prerendering
+122-  console.log(search)
+123-
+124-  return <>Search: {search}</>
+125-}
+--
+182:> - In development, routes are rendered on-demand, so `useSearchParams` doesn't suspend and things may appear to work without `Suspense`.
+183:> - During production builds, a static page that calls `useSearchParams` from a Client Component must be wrapped in a `Suspense` boundary, otherwise the build fails with the [Missing Suspense boundary with useSearchParams](/docs/messages/missing-suspense-with-csr-bailout) error.
+184-> - If you intend the route to be dynamically rendered, prefer using the [`connection`](/docs/app/api-reference/functions/connection) function first in a Server Component to wait for an incoming request, this excludes everything below from prerendering. See what makes a route dynamic in the [Dynamic Rendering guide](/docs/app/glossary#dynamic-rendering).
+185-> - If you're already in a Server Component Page, consider using the [`searchParams` prop](/docs/app/api-reference/file-conventions/page#searchparams-optional) and passing the values to Client Components.
+186-> - You can also pass the Page [`searchParams` prop](/docs/app/api-reference/file-conventions/page#searchparams-optional) directly to a Client Component and unwrap it with React's `use()`. Although this will suspend, so the Client Component should be wrapped with a `Suspense` boundary.
+187-
+188-### Dynamic Rendering
+189-
+190:If a route is dynamically rendered, `useSearchParams` will be available on the server during the initial server render of the Client Component.
+191-
+192-For example:
+193-
+194-```tsx filename="app/dashboard/search-bar.tsx" switcher
+---
+title: refresh
+description: API Reference for the refresh function.
+related:
+  links:
+    - app/guides/server-actions
+---
+
+`refresh` allows you to refresh the client router from within a [Server Action](/docs/app/guides/server-actions).
+
+## Usage
+
+`refresh` can **only** be called from within Server Actions. It cannot be used in Route Handlers, Client Components, or any other context.
+
+## Parameters
+
+```tsx
+refresh(): void;
+```
+
+## Returns
+
+`refresh` does not return a value.
+
+## Examples
+
+```ts filename="app/actions.ts" switcher
+'use server'
+
+import { refresh } from 'next/cache'
+
+export async function createPost(formData: FormData) {
+  const title = formData.get('title')
+  const content = formData.get('content')
+
+  // Create the post in your database
+  const post = await db.post.create({
+    data: { title, content },
+  })
+
+  refresh()
+}
+```
+
+```js filename="app/actions.js" switcher
+'use server'
+
+import { refresh } from 'next/cache'
+
+export async function createPost(formData) {
+  const title = formData.get('title')
+  const content = formData.get('content')
+
+  // Create the post in your database
+  const post = await db.post.create({
+    data: { title, content },
+  })
+
+  refresh()
+}
+Docs are read and I've noted the Next.js 16.4 constraints, so I'm resetting the workspace before snapshotting the fixture; it only holds the sample data, so nothing is lost.
+Bash Reset workspace and inspect row shapes
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && git remote -v; set -a && . ./.env.local && set +a && curl -s -X POST "$SUPABASE_URL/rest/v1/rpc/reset_workspace" -H "apikey: $SUPABASE_ANON_KEY" -H "x-workspace: $AR_WORKSPACE_ID" -H "Content-Type: application/json" -d '{}'; echo; curl -s "$SUPABASE_URL/rest/v1/notes?select=*&limit=1" -H "apikey: $SUPABASE_ANON_KEY" -H "x-workspace: $AR_WORKSPACE_ID"; echo; curl -s "$SUPABASE_URL/rest/v1/receipts?select=*&limit=1" -H "apikey: $SUPABASE_ANON_KEY" -H "x-workspace: $AR_WORKSPACE_ID"; echo; curl -s "$SUPABASE_URL/rest/v1/customers?select=*&limit=1" -H "apikey: $SUPABASE_ANON_KEY" -H "x-workspace: $AR_WORKSPACE_ID"
+
+OUT
+origin	https://github.com/Komal225809/ar-manager.git (fetch)
+origin	https://github.com/Komal225809/ar-manager.git (push)
+"Workspace reset to the sample data."
+[{"id":804,"workspace_id":"0092e312-1233-4473-a016-b0a394f8846c","customer_id":888,"invoice_id":null,"note_date":"2026-07-10","note_type":"Note","body":"Advance received before the engagement started. Allocate it once the invoice is raised.","follow_up_date":null,"follow_up_done":false,"promise_date":null,"promise_amount":null,"created_at":"2026-11-27T17:33:21.672624+00:00"}]
+[{"id":1901,"workspace_id":"0092e312-1233-4473-a016-b0a394f8846c","receipt_no":"RCT/26-27/0001","customer_id":891,"receipt_date":"2026-04-25","bank_amount":48600.00,"tds_amount":4500.00,"mode":"NEFT","reference":"UTR 0425-7781","created_at":"2026-11-27T17:33:21.672624+00:00"}]
+[{"id":891,"workspace_id":"0092e312-1233-4473-a016-b0a394f8846c","code":"C008","name":"Kamshet Hospitality Pvt. Ltd.","city":"Lonavala","state":"Maharashtra","contact_person":"Farhan Shaikh","email":"accounts@kamshethospitality.example","phone":null,"gstin":null,"credit_days":30,"credit_limit":200000.00,"tds_rate_pct":10.00,"is_active":false,"created_at":"2026-11-27T17:33:21.672624+00:00"}]
+Reset done. Now the data layer: the DB client, types, a pure row mapper (so tests and the loader share one conversion), the loader and the snapshot script.
+
+Bash Write data layer files and snapshot fixture
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && mkdir -p lib/ar lib/actions scripts tests/fixtures docs && cat > lib/db.ts <<'EOF'
+import 'server-only';
+import { createClient } from '@supabase/supabase-js';
+
+/** The only place that talks to Supabase. Server-only, so the workspace id never reaches the browser. */
+export const db = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_ANON_KEY!, {
+  auth: { persistSession: false },
+  global: { headers: { 'x-workspace': process.env.AR_WORKSPACE_ID! } },
+});
+EOF
+cat > lib/ar/types.ts <<'EOF'
+/** Whole paise: ₹88,500.00 is 8850000. Every amount inside the app uses this. */
+export type Paise = number;
+
+/** A calendar date as 'YYYY-MM-DD'. Never converted to a JS Date. */
+export type IsoDate = string;
+
+export interface Customer {
+  id: number;
+  code: string;
+  name: string;
+  city: string;
+  state: string;
+  contactPerson: string;
+  email: string;
+  phone: string | null;
+  gstin: string | null;
+  creditDays: number;
+  creditLimit: Paise;
+  tdsRatePct: number;
+  isActive: boolean;
+}
+
+export interface Invoice {
+  id: number;
+  invoiceNo: string;
+  customerId: number;
+  invoiceDate: IsoDate;
+  dueDate: IsoDate;
+  description: string;
+  taxableValue: Paise;
+  gstRatePct: number;
+  cgst: Paise;
+  sgst: Paise;
+  igst: Paise;
+  total: Paise;
+  isCancelled: boolean;
+  isDisputed: boolean;
+}
+
+export interface CreditNote {
+  id: number;
+  creditNoteNo: string;
+  invoiceId: number;
+  creditNoteDate: IsoDate;
+  taxableValue: Paise;
+  cgst: Paise;
+  sgst: Paise;
+  igst: Paise;
+  total: Paise;
+  reason: string;
+}
+
+export const RECEIPT_MODES = ['NEFT', 'RTGS', 'IMPS', 'UPI', 'Cheque'] as const;
+export type ReceiptMode = (typeof RECEIPT_MODES)[number];
+
+export interface Receipt {
+  id: number;
+  receiptNo: string;
+  customerId: number;
+  receiptDate: IsoDate;
+  bankAmount: Paise;
+  tdsAmount: Paise;
+  mode: ReceiptMode;
+  reference: string;
+}
+
+export interface Allocation {
+  id: number;
+  receiptId: number;
+  invoiceId: number;
+  allocationDate: IsoDate;
+  amount: Paise;
+}
+
+export const NOTE_TYPES = ['Call', 'Email', 'Meeting', 'Note'] as const;
+export type NoteType = (typeof NOTE_TYPES)[number];
+
+export interface Note {
+  id: number;
+  customerId: number;
+  invoiceId: number | null;
+  noteDate: IsoDate;
+  noteType: NoteType;
+  body: string;
+  followUpDate: IsoDate | null;
+  followUpDone: boolean;
+  promiseDate: IsoDate | null;
+  promiseAmount: Paise | null;
+}
+
+export interface ArData {
+  customers: Customer[];
+  invoices: Invoice[];
+  creditNotes: CreditNote[];
+  receipts: Receipt[];
+  allocations: Allocation[];
+  notes: Note[];
+}
+EOF
+cat > lib/ar/map.ts <<'EOF'
+import type { ArData, Paise } from './types';
+
+/**
+ * Converts raw database rows (snake_case, rupees) to ArData (camelCase, paise).
+ * Pure, so the loader and the tests (which read a JSON fixture) share it.
+ */
+
+type Row = Record<string, unknown>;
+export interface RawTables {
+  customers: Row[];
+  invoices: Row[];
+  credit_notes: Row[];
+  receipts: Row[];
+  allocations: Row[];
+  notes: Row[];
+}
+
+/** Rupees (number or numeric string) to whole paise, converted once on arrival. */
+export const paise = (rupees: unknown): Paise => Math.round(Number(rupees) * 100);
+const paiseOrNull = (v: unknown): Paise | null => (v === null || v === undefined ? null : paise(v));
+const str = (v: unknown): string => (v === null || v === undefined ? '' : String(v));
+const strOrNull = (v: unknown): string | null => (v === null || v === undefined || v === '' ? null : String(v));
+const byId = <T extends { id: number }>(a: T, b: T) => a.id - b.id;
+
+export function mapTables(t: RawTables): ArData {
+  return {
+    customers: t.customers
+      .map((r) => ({
+        id: Number(r.id),
+        code: str(r.code),
+        name: str(r.name),
+        city: str(r.city),
+        state: str(r.state),
+        contactPerson: str(r.contact_person),
+        email: str(r.email),
+        phone: strOrNull(r.phone),
+        gstin: strOrNull(r.gstin),
+        creditDays: Number(r.credit_days),
+        creditLimit: paise(r.credit_limit),
+        tdsRatePct: Number(r.tds_rate_pct),
+        isActive: Boolean(r.is_active),
+      }))
+      .sort((a, b) => a.code.localeCompare(b.code)),
+    invoices: t.invoices
+      .map((r) => ({
+        id: Number(r.id),
+        invoiceNo: str(r.invoice_no),
+        customerId: Number(r.customer_id),
+        invoiceDate: str(r.invoice_date),
+        dueDate: str(r.due_date),
+        description: str(r.description),
+        taxableValue: paise(r.taxable_value),
+        gstRatePct: Number(r.gst_rate_pct),
+        cgst: paise(r.cgst),
+        sgst: paise(r.sgst),
+        igst: paise(r.igst),
+        total: paise(r.total),
+        isCancelled: Boolean(r.is_cancelled),
+        isDisputed: Boolean(r.is_disputed),
+      }))
+      .sort(byId),
+    creditNotes: t.credit_notes
+      .map((r) => ({
+        id: Number(r.id),
+        creditNoteNo: str(r.credit_note_no),
+        invoiceId: Number(r.invoice_id),
+        creditNoteDate: str(r.credit_note_date),
+        taxableValue: paise(r.taxable_value),
+        cgst: paise(r.cgst),
+        sgst: paise(r.sgst),
+        igst: paise(r.igst),
+        total: paise(r.total),
+        reason: str(r.reason),
+      }))
+      .sort(byId),
+    receipts: t.receipts
+      .map((r) => ({
+        id: Number(r.id),
+        receiptNo: str(r.receipt_no),
+        customerId: Number(r.customer_id),
+        receiptDate: str(r.receipt_date),
+        bankAmount: paise(r.bank_amount),
+        tdsAmount: paise(r.tds_amount),
+        mode: str(r.mode) as ArData['receipts'][number]['mode'],
+        reference: str(r.reference),
+      }))
+      .sort(byId),
+    allocations: t.allocations
+      .map((r) => ({
+        id: Number(r.id),
+        receiptId: Number(r.receipt_id),
+        invoiceId: Number(r.invoice_id),
+        allocationDate: str(r.allocation_date),
+        amount: paise(r.amount),
+      }))
+      .sort(byId),
+    notes: t.notes
+      .map((r) => ({
+        id: Number(r.id),
+        customerId: Number(r.customer_id),
+        invoiceId: r.invoice_id === null || r.invoice_id === undefined ? null : Number(r.invoice_id),
+        noteDate: str(r.note_date),
+        noteType: str(r.note_type) as ArData['notes'][number]['noteType'],
+        body: str(r.body),
+        followUpDate: strOrNull(r.follow_up_date),
+        followUpDone: Boolean(r.follow_up_done),
+        promiseDate: strOrNull(r.promise_date),
+        promiseAmount: paiseOrNull(r.promise_amount),
+      }))
+      .sort(byId),
+  };
+}
+EOF
+cat > lib/ar/load.ts <<'EOF'
+import 'server-only';
+import { db } from '@/lib/db';
+import { mapTables, type RawTables } from './map';
+import type { ArData } from './types';
+
+export const TABLES = ['customers', 'invoices', 'credit_notes', 'receipts', 'allocations', 'notes'] as const;
+
+/**
+ * Loads all six tables on every request and converts them to paise.
+ * The data set is small, so every figure is calculated in memory by lib/ar.
+ */
+export async function loadArData(): Promise<ArData> {
+  const results = await Promise.all(TABLES.map((t) => db.from(t).select('*').order('id')));
+  const raw = {} as RawTables;
+  results.forEach((r, i) => {
+    if (r.error) throw new Error(`Could not load ${TABLES[i]}: ${r.error.message}`);
+    raw[TABLES[i]] = r.data ?? [];
+  });
+  return mapTables(raw);
+}
+EOF
+cat > scripts/snapshot.ts <<'EOF'
+/**
+ * Saves the six tables of the workspace to tests/fixtures/sample.json.
+ * Reset the workspace first, then run:
+ *   node --env-file=.env.local scripts/snapshot.ts
+ * workspace_id and created_at are stripped so the fixture never contains the workspace id.
+ */
+import { writeFileSync } from 'node:fs';
+
+const url = process.env.SUPABASE_URL;
+const key = process.env.SUPABASE_ANON_KEY;
+const ws = process.env.AR_WORKSPACE_ID;
+if (!url || !key || !ws) throw new Error('Set SUPABASE_URL, SUPABASE_ANON_KEY and AR_WORKSPACE_ID (use --env-file=.env.local).');
+
+const tables = ['customers', 'invoices', 'credit_notes', 'receipts', 'allocations', 'notes'];
+const out: Record<string, unknown[]> = {};
+for (const t of tables) {
+  const res = await fetch(`${url}/rest/v1/${t}?select=*&order=id`, {
+    headers: { apikey: key, 'x-workspace': ws },
+  });
+  if (!res.ok) throw new Error(`${t}: ${res.status} ${await res.text()}`);
+  const rows = (await res.json()) as Record<string, unknown>[];
+  out[t] = rows.map(({ workspace_id: _w, created_at: _c, ...rest }) => rest);
+  console.log(`${t}: ${rows.length} rows`);
+}
+writeFileSync(new URL('../tests/fixtures/sample.json', import.meta.url), JSON.stringify(out, null, 2) + '\n');
+console.log('Wrote tests/fixtures/sample.json');
+EOF
+node --env-file=.env.local scripts/snapshot.ts && grep -c workspace tests/fixtures/sample.json
+
+OUT
+Exit code 2
+/usr/bin/bash: -c: line 247: unexpected EOF while looking for matching `''
+Heredocs are misbehaving in this shell, so I'll write the files with the Write tool.
+
+Write f:\assignment\ar-manager-ca-it-main\lib\db.ts
+9 lines
+Write f:\assignment\ar-manager-ca-it-main\lib\ar\types.ts
+99 lines
+Write f:\assignment\ar-manager-ca-it-main\lib\ar\map.ts
+113 lines
+Write f:\assignment\ar-manager-ca-it-main\lib\ar\load.ts
+21 lines
+Write f:\assignment\ar-manager-ca-it-main\scripts\snapshot.ts
+34 lines
+Bash Run snapshot script to create test fixture
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && mkdir -p tests/fixtures && node --env-file=.env.local scripts/snapshot.ts && grep -c workspace tests/fixtures/sample.json; head -c 600 tests/fixtures/sample.json
+
+OUT
+(node:8368) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/assignment/ar-manager-ca-it-main/scripts/snapshot.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\F:\assignment\ar-manager-ca-it-main\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+customers: 8 rows
+invoices: 29 rows
+credit_notes: 1 rows
+receipts: 17 rows
+allocations: 18 rows
+notes: 7 rows
+Wrote tests/fixtures/sample.json
+0
+{
+  "customers": [
+    {
+      "id": 884,
+      "code": "C001",
+      "name": "Tamhini Foods Pvt. Ltd.",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "contact_person": "Neha Joshi",
+      "email": "accounts@tamhinifoods.example",
+      "phone": null,
+      "gstin": null,
+      "credit_days": 30,
+      "credit_limit": 500000,
+      "tds_rate_pct": 10,
+      "is_active": true
+    },
+    {
+      "id": 885,
+      "code": "C002",
+      "name": "Varandha Freight LLP",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "contact_person": "Rohan Kulkarni",
+      "email": "payables
+Fixture saved: 79 rows across six tables, with the workspace id stripped. Now the calculation module, split by concern.
+
+Write f:\assignment\ar-manager-ca-it-main\lib\ar\dates.ts
+66 lines
+Write f:\assignment\ar-manager-ca-it-main\lib\ar\gst.ts
+55 lines
+Write f:\assignment\ar-manager-ca-it-main\lib\ar\numbering.ts
+44 lines
+Write f:\assignment\ar-manager-ca-it-main\lib\ar\positions.ts
+223 lines
+Write f:\assignment\ar-manager-ca-it-main\lib\ar\statement.ts
+101 lines
+Write f:\assignment\ar-manager-ca-it-main\lib\ar\notes.ts
+48 lines
+Write f:\assignment\ar-manager-ca-it-main\lib\ar\summary.ts
+64 lines
+Now the shared formatting, CSV and as-at helpers, which the rules module uses for its messages.
+
+Write f:\assignment\ar-manager-ca-it-main\lib\format.ts
+54 lines
+Write f:\assignment\ar-manager-ca-it-main\lib\csv.ts
+27 lines
+Write f:\assignment\ar-manager-ca-it-main\lib\asof.ts
+24 lines
+Write f:\assignment\ar-manager-ca-it-main\lib\seller.ts
+8 lines
+Now the write-side rules module, which checks R6–R9 before anything reaches the database.
+
+Write f:\assignment\ar-manager-ca-it-main\lib\ar\rules.ts
+249 lines
+Write f:\assignment\ar-manager-ca-it-main\lib\ar\index.ts
+11 lines
+Now Vitest config and the tests, starting with every spot check.
+
+Write f:\assignment\ar-manager-ca-it-main\vitest.config.ts
+13 lines
+Write f:\assignment\ar-manager-ca-it-main\tests\fixture.ts
+25 lines
+Write f:\assignment\ar-manager-ca-it-main\tests\spot-checks.test.ts
+117 lines
+Write f:\assignment\ar-manager-ca-it-main\tests\calculations.test.ts
+381 lines
+Write f:\assignment\ar-manager-ca-it-main\tests\helpers.test.ts
+70 lines
+Edit f:\assignment\ar-manager-ca-it-main\tests\calculations.test.ts
+Modified
+Bash Add test script and run Vitest
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && node -e "const p=require('./package.json');p.scripts.test='vitest run';require('fs').writeFileSync('package.json',JSON.stringify(p,null,2)+'\n')" && npm test 2>&1 | tail -60
+
+OUT
+> ar-manager-ca-it-main@0.1.0 test
+> vitest run
+
+
+⎯⎯⎯⎯⎯⎯⎯ Startup Error ⎯⎯⎯⎯⎯⎯⎯⎯
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'vite' imported from F:\assignment\ar-manager-ca-it-main\node_modules\vitest\dist\chunks\nativeModuleRunner.9xPIMzi7.js
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:343:9)
+    at packageResolve (node:internal/modules/esm/resolve:751:25)
+    at moduleResolve (node:internal/modules/esm/resolve:840:18)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:708:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:728:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:766:56)
+    at #resolve (node:internal/modules/esm/loader:690:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:610:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+Bash Inspect vitest's vite dependency
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && ls node_modules/vitest/package.json && node -p "const p=require('./node_modules/vitest/package.json'); JSON.stringify({v:p.version,peer:p.peerDependencies,deps:p.dependencies&&p.dependencies.vite})"; ls node_modules | grep -i vite
+
+OUT
+node_modules/vitest/package.json
+{"v":"5.1.2","peer":{"@edge-runtime/vm":"*","@opentelemetry/api":"^1.9.0","@types/node":"^22.0.0 || >=24.0.0","@vitest/browser-playwright":"5.1.2","@vitest/browser-preview":"5.1.2","@vitest/browser-webdriverio":"^5.0.0-beta.5 || >=5.0.0","@vitest/coverage-istanbul":"5.1.2","@vitest/coverage-v8":"5.1.2","@vitest/ui":"5.1.2","happy-dom":"*","jsdom":"*","vite":"^6.4.0 || ^7.0.0 || ^8.0.0"}}
+@vitest
+vitest
+Vitest 5 needs vite as a peer dependency that isn't installed. I'll add it, choosing a release that isn't brand new.
+
+Bash List recent vite 8 release dates
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && npm view vite time --json 2>/dev/null | node -e "const t=JSON.parse(require('fs').readFileSync(0));const e=Object.entries(t).filter(([k])=>/^8\.\d+\.\d+$/.test(k)).sort((a,b)=>a[1]<b[1]?1:-1).slice(0,5);console.log(e)"
+
+OUT
+[
+  [ '8.4.0', '2026-11-26T10:59:36.131Z' ],
+  [ '8.3.8', '2026-11-11T02:49:46.387Z' ],
+  [ '8.1.7', '2026-11-09T11:02:32.994Z' ],
+  [ '8.2.6', '2026-11-09T11:00:12.866Z' ],
+  [ '8.3.7', '2026-11-09T10:25:29.212Z' ]
+]
+Bash Install vite 8.3.8 and run tests
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && npm install -D vite@8.3.8 2>&1 | tail -5 && npm test 2>&1 | tail -60
+
+OUT
+npm error
+npm error
+npm error For a full report see:
+npm error C:\Users\ASUS\AppData\Local\npm-cache\_logs\2026-11-27T17_39_56_547Z-eresolve-report.txt
+npm error A complete log of this run can be found in: C:\Users\ASUS\AppData\Local\npm-cache\_logs\2026-11-27T17_39_56_547Z-debug-0.log
+
+> ar-manager-ca-it-main@0.1.0 test
+> vitest run
+
+
+⎯⎯⎯⎯⎯⎯⎯ Startup Error ⎯⎯⎯⎯⎯⎯⎯⎯
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'vite' imported from F:\assignment\ar-manager-ca-it-main\node_modules\vitest\dist\chunks\nativeModuleRunner.9xPIMzi7.js
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:343:9)
+    at packageResolve (node:internal/modules/esm/resolve:751:25)
+    at moduleResolve (node:internal/modules/esm/resolve:840:18)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:708:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:728:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:766:56)
+    at #resolve (node:internal/modules/esm/loader:690:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:610:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+Bash Show the npm peer dependency conflict
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && npm install -D vite@8.3.8 2>&1 | grep -iE "peer|conflict|found|while" | head -20
+
+OUT
+npm error While resolving: vitest@5.1.2
+npm error Found: @types/node@20.19.43
+npm error   peerOptional @types/node@"^20.19.0 || >=22.12.0" from vite@8.3.8
+npm error     peerOptional vite@"^6.0.0 || ^7.0.0 || ^8.0.0" from @vitest/mocker@5.1.2
+npm error peerOptional @types/node@"^22.0.0 || >=24.0.0" from vitest@5.1.2
+npm error Conflicting peer dependency: @types/node@26.6.11
+npm error   peerOptional @types/node@"^22.0.0 || >=24.0.0" from vitest@5.1.2
+npm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.
+npm error A complete log of this run can be found in: C:\Users\ASUS\AppData\Local\npm-cache\_logs\2026-11-27T17_40_12_862Z-debug-0.log
+@types/node@^20 conflicts with Vitest 5's peer range. Node here is v26, so I'll bump the types to 24 alongside vite.
+
+Bash Install vite and newer Node types, run tests
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && npm install -D vite@8.3.8 "@types/node@^24" 2>&1 | tail -4 && npm test 2>&1 | tail -60
+
+OUT
+154 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+> ar-manager-ca-it-main@0.1.0 test
+> vitest run
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 F:/assignment/ar-manager-ca-it-main
+
+ ❯ tests/calculations.test.ts (54 tests | 1 failed) 437ms
+   ❯ R10 as-at rule (4)
+     × uses the allocation date, not the receipt date (BWA/26-27/0017 is unpaid on 31-Aug) 19ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/calculations.test.ts > R10 as-at rule > uses the allocation date, not the receipt date (BWA/26-27/0017 is unpaid on 31-Aug)
+AssertionError: expected 'Overdue' to be 'Paid' // Object.is equality
+
+Expected: "Paid"
+Received: "Overdue"
+
+ ❯ tests/calculations.test.ts:115:26
+    113|     expect(p.isPartPaid).toBe(false);
+    114|     const later = invoicePositions(data, '2026-09-05').find((x) => x.i…
+    115|     expect(later.status).toBe('Paid');
+       |                          ^
+    116|   });
+    117|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 71 passed (72)
+   Start at  23:10:38
+   Duration  1.93s (transform 38%, import 25%, worker 19%, tests 18%)
+71 of 72 tests pass; the one failure is my test's wrong expectation, since RCT/26-27/0011 settles only ₹1,00,000 against BWA/26-27/0017's ₹1,18,000. I'm correcting that expectation and silencing the config warning next.
+Edit f:\assignment\ar-manager-ca-it-main\tests\calculations.test.ts
+Added 3 lines
+Bash Rename vitest config and rerun tests
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && mv vitest.config.ts vitest.config.mts && npm test 2>&1 | tail -12
+
+OUT
+> ar-manager-ca-it-main@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 F:/assignment/ar-manager-ca-it-main
+
+
+ Test Files  3 passed (3)
+      Tests  72 passed (72)
+   Start at  23:10:54
+   Duration  1.37s (tests 38%, import 31%, transform 27%, worker 4%)
+All 72 tests pass, including every spot check, the 304-day balanceCheck loop and statement closings for every customer. Type-checking before I commit:
+
+Bash Typecheck and show git status
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && npx tsc --noEmit 2>&1 | head -20; git status --short
+
+OUT
+ M package-lock.json
+ M package.json
+?? lib/
+?? scripts/
+?? tests/
+?? vitest.config.mts
+Clean. Following the brief's build order (commit after each step), I'll make two local commits. I won't push.
+
+Bash Commit data layer and calculations
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && git add lib/db.ts lib/ar/types.ts lib/ar/map.ts lib/ar/load.ts scripts/snapshot.ts tests/fixtures/sample.json && git commit -q -m "Add Supabase client, AR types, data loader and sample-data fixture
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git add -A && git status --short && git commit -q -m "Add lib/ar calculation module with Vitest spot checks
+
+Positions (R11-R13), control check (R14), statements (R15), promises and
+follow-ups (R16), DSO (R17), GST, due dates, numbering and write-side rule
+checks, all in whole paise. Tests cover every brief spot check and run the
+balance check for every day from 2026-01-01 to 2026-10-31.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git log --oneline | head -3
+
+OUT
+warning: in the working copy of 'lib/ar/load.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/ar/map.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/ar/types.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/db.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/snapshot.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/fixtures/sample.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/ar/dates.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/ar/gst.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/ar/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/ar/notes.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/ar/numbering.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/ar/positions.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/ar/rules.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/ar/statement.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/ar/summary.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/asof.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/csv.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/format.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/seller.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/calculations.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/fixture.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/helpers.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/spot-checks.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'vitest.config.mts', LF will be replaced by CRLF the next time Git touches it
+A  lib/ar/dates.ts
+A  lib/ar/gst.ts
+A  lib/ar/index.ts
+A  lib/ar/notes.ts
+A  lib/ar/numbering.ts
+A  lib/ar/positions.ts
+A  lib/ar/rules.ts
+A  lib/ar/statement.ts
+A  lib/ar/summary.ts
+A  lib/asof.ts
+A  lib/csv.ts
+A  lib/format.ts
+A  lib/seller.ts
+M  package-lock.json
+M  package.json
+A  tests/calculations.test.ts
+A  tests/fixture.ts
+A  tests/helpers.test.ts
+A  tests/spot-checks.test.ts
+A  vitest.config.mts
+c73192f Add lib/ar calculation module with Vitest spot checks
+3f4deac Add Supabase client, AR types, data loader and sample-data fixture
+cc01980 Scaffold Next.js skeleton
+Calculations are committed; I'm moving on to the shared server utilities, with the invoice-list builder in lib/ar so the page and its CSV export stay in sync.
+Write f:\assignment\ar-manager-ca-it-main\lib\url.ts
+18 lines
+Write f:\assignment\ar-manager-ca-it-main\lib\page.ts
+30 lines
+Write f:\assignment\ar-manager-ca-it-main\lib\db-errors.ts
+35 lines
+Write f:\assignment\ar-manager-ca-it-main\lib\validation.ts
+56 lines
+Write f:\assignment\ar-manager-ca-it-main\lib\actions\state.ts
+21 lines
+Write f:\assignment\ar-manager-ca-it-main\lib\ar\lists.ts
+162 lines
+Bash Export lists module and create components folder
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && echo "export * from './lists';" >> lib/ar/index.ts && mkdir -p components/forms && tail -3 lib/ar/index.ts
+
+OUT
+export * from './summary';
+export * from './rules';
+export * from './lists';
+Now the layout, header, and shared UI components.
+
+Write f:\assignment\ar-manager-ca-it-main\components\AsOfPicker.tsx
+50 lines
+Write f:\assignment\ar-manager-ca-it-main\components\NavLinks.tsx
+33 lines
+Write f:\assignment\ar-manager-ca-it-main\app\layout.tsx
+50 lines
+Write f:\assignment\ar-manager-ca-it-main\app\globals.css
+41 lines
+Write f:\assignment\ar-manager-ca-it-main\app\loading.tsx
+14 lines
+Write f:\assignment\ar-manager-ca-it-main\app\error.tsx
+15 lines
+Write f:\assignment\ar-manager-ca-it-main\app\not-found.tsx
+12 lines
+Bash Check error.tsx API in Next 16.4
+IN
+cd "f:/assignment/ar-manager-ca-it-main/node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions" && sed -n '1,80p' error.md | grep -v "^$" | head -60
+
+OUT
+---
+title: error.js
+description: API reference for the error.js special file.
+related:
+  title: Learn more about error handling
+  links:
+    - app/getting-started/error-handling
+---
+An **error** file allows you to handle unexpected runtime errors and display fallback UI.
+<Image
+  alt="error.js special file"
+  srcLight="/docs/light/error-special-file.png"
+  srcDark="/docs/dark/error-special-file.png"
+  width="1600"
+  height="606"
+/>
+```tsx filename="app/dashboard/error.tsx" switcher
+'use client' // Error boundaries must be Client Components
+import { useEffect } from 'react'
+export default function Error({
+  error,
+  retry,
+}: {
+  error: unknown
+  retry: () => void
+}) {
+  useEffect(() => {
+    // Log the error to an error reporting service
+    console.error(error)
+  }, [error])
+  return (
+    <div>
+      <h2>Something went wrong!</h2>
+      <button
+        onClick={
+          // Attempt to recover by re-fetching and re-rendering the segment
+          () => retry()
+        }
+      >
+        Try again
+      </button>
+    </div>
+  )
+}
+```
+```jsx filename="app/dashboard/error.js" switcher
+'use client' // Error boundaries must be Client Components
+import { useEffect } from 'react'
+export default function Error({ error, retry }) {
+  useEffect(() => {
+    // Log the error to an error reporting service
+    console.error(error)
+  }, [error])
+  return (
+    <div>
+      <h2>Something went wrong!</h2>
+      <button
+        onClick={
+          // Attempt to recover by re-fetching and re-rendering the segment
+          () => retry()
+Good catch from the docs: in 16.4 the prop is retry, not reset, and error is unknown.
+
+Write f:\assignment\ar-manager-ca-it-main\app\error.tsx
+18 lines
+Write f:\assignment\ar-manager-ca-it-main\components\ui.tsx
+144 lines
+Next, the generic client pieces (action button with inline confirm, error list, submit button, print button) and the server actions.
+
+Write f:\assignment\ar-manager-ca-it-main\components\FormBits.tsx
+85 lines
+Write f:\assignment\ar-manager-ca-it-main\lib\states.ts
+10 lines
+Write f:\assignment\ar-manager-ca-it-main\lib\actions\common.ts
+26 lines
+Write f:\assignment\ar-manager-ca-it-main\lib\actions\customers.ts
+79 lines
+Write f:\assignment\ar-manager-ca-it-main\lib\actions\invoices.ts
+121 lines
+Edit f:\assignment\ar-manager-ca-it-main\lib\ar\gst.ts
+Added 2 lines
+Write f:\assignment\ar-manager-ca-it-main\lib\actions\receipts.ts
+156 lines
+Write f:\assignment\ar-manager-ca-it-main\lib\actions\notes.ts
+77 lines
+I left a stray non-function export at the end of notes.ts, which a 'use server' file can't have. Removing it:
+
+Edit f:\assignment\ar-manager-ca-it-main\lib\actions\notes.ts
+Removed 2 lines
+Client forms are next: previews reuse the server's lib/ar functions, and submissions go through startTransition to avoid React 19 resetting fields on validation failure.
+Write f:\assignment\ar-manager-ca-it-main\components\forms\useForm.ts
+30 lines
+Write f:\assignment\ar-manager-ca-it-main\components\forms\CustomerForm.tsx
+73 lines
+Write f:\assignment\ar-manager-ca-it-main\components\forms\InvoiceForm.tsx
+118 lines
+Write f:\assignment\ar-manager-ca-it-main\components\forms\CreditNoteForm.tsx
+68 lines
+Write f:\assignment\ar-manager-ca-it-main\components\forms\NoteForm.tsx
+73 lines
+The NoteForm reset callback refers to formRef before it's declared. Cleaner to have useForm own the reset:
+
+Write f:\assignment\ar-manager-ca-it-main\components\forms\useForm.ts
+42 lines
+Edit f:\assignment\ar-manager-ca-it-main\components\forms\NoteForm.tsx
+Removed 1 line
+Edit f:\assignment\ar-manager-ca-it-main\components\forms\NoteForm.tsx
+Removed 1 line
+Edit f:\assignment\ar-manager-ca-it-main\components\forms\CreditNoteForm.tsx
+Removed 1 line
+Edit f:\assignment\ar-manager-ca-it-main\components\forms\CreditNoteForm.tsx
+Modified
+Now the two payment forms. They share an allocation table that starts from the oldest-first suggestion and lets the user override it.
+
+Write f:\assignment\ar-manager-ca-it-main\components\forms\AllocationTable.tsx
+97 lines
+Write f:\assignment\ar-manager-ca-it-main\components\forms\ReceiptForm.tsx
+126 lines
+Write f:\assignment\ar-manager-ca-it-main\components\forms\AllocateForm.tsx
+58 lines
+Lint will read alloc.useSuggestion() as a hook call inside an event handler, so I'm renaming it to resetToSuggestion.
+
+Bash Rename useSuggestion to resetToSuggestion
+IN
+cd "f:/assignment/ar-manager-ca-it-main/components/forms" && sed -i 's/useSuggestion/resetToSuggestion/g' AllocationTable.tsx ReceiptForm.tsx AllocateForm.tsx && grep -c resetToSuggestion AllocationTable.tsx ReceiptForm.tsx AllocateForm.tsx
+
+OUT
+AllocationTable.tsx:2
+ReceiptForm.tsx:1
+AllocateForm.tsx:2
+[This command modified 3 files you've previously read: AllocateForm.tsx, ReceiptForm.tsx, AllocationTable.tsx. Call Read before editing.]
+If an allocation uses up the selected receipt, receiptId goes stale. I'll fall back to the first remaining receipt:
+
+Bash Fix stale receipt selection in AllocateForm
+IN
+cd "f:/assignment/ar-manager-ca-it-main/components/forms" && sed -i 's/  const chosen = receipts.find((r) => r.receipt.id === receiptId) ?? null;/  const chosen = receipts.find((r) => r.receipt.id === receiptId) ?? receipts[0] ?? null;/; s/value={receiptId ?? '"''"'}/value={chosen?.receipt.id ?? '"''"'}/' AllocateForm.tsx && grep -n "chosen = \|value={chosen" AllocateForm.tsx
+
+OUT
+19:  const chosen = receipts.find((r) => r.receipt.id === receiptId) ?? receipts[0] ?? null;
+36:          <select id="receipt_id" name="receipt_id" value={chosen?.receipt.id ?? ''} onChange={(e) => { setReceiptId(Number(e.target.value)); alloc.resetToSuggestion(); }} className={inputClass}>
+[This command modified 1 file you've previously read: AllocateForm.tsx. Call Read before editing.]
+Now the pages, starting with the home screen (Overdue at a glance).
+
+Write f:\assignment\ar-manager-ca-it-main\app\page.tsx
+203 lines
+A page file can't export helpers like bucketLabel; Next's type check rejects non-page exports. Moving it into lib/format.ts:
+
+Edit f:\assignment\ar-manager-ca-it-main\app\page.tsx
+Removed 2 lines
+Edit f:\assignment\ar-manager-ca-it-main\lib\format.ts
+Added 3 lines
+Now the Customer Master pages.
+
+Write f:\assignment\ar-manager-ca-it-main\app\customers\page.tsx
+95 lines
+Write f:\assignment\ar-manager-ca-it-main\app\customers\new\page.tsx
+18 lines
+Write f:\assignment\ar-manager-ca-it-main\app\customers\[id]\edit\page.tsx
+28 lines
+Write f:\assignment\ar-manager-ca-it-main\app\customers\[id]\page.tsx
+226 lines
+Type-checking before I write more pages, to catch API mistakes early:
+
+Bash Typecheck the project
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && npx tsc --noEmit 2>&1 | head -40
+
+OUT
+app/customers/[id]/edit/page.tsx(9,65): error TS2344: Type '"/customers/[id]/edit"' does not satisfy the constraint '"/"'.
+app/customers/[id]/edit/page.tsx(10,12): error TS2339: Property 'id' does not exist on type 'unknown'.
+app/customers/[id]/page.tsx(23,61): error TS2344: Type '"/customers/[id]"' does not satisfy the constraint '"/"'.
+app/customers/[id]/page.tsx(24,12): error TS2339: Property 'id' does not exist on type 'unknown'.
+app/customers/new/page.tsx(7,64): error TS2344: Type '"/customers/new"' does not satisfy the constraint '"/"'.
+app/customers/page.tsx(10,62): error TS2344: Type '"/customers"' does not satisfy the constraint '"/"'.
+Those are only stale generated route types; PageProps routes come from Next's typegen. Regenerating:
+
+Bash Generate Next route types and typecheck
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && npx next typegen 2>&1 | tail -3 && npx tsc --noEmit 2>&1 | head -30
+
+OUT
+Generating route types...
+✓ Types generated successfully
+Type-check is clean. Now the Invoices area. A shared filter parser keeps the list page and its CSV export in step.
+
+Write f:\assignment\ar-manager-ca-it-main\lib\filters.ts
+32 lines
+Write f:\assignment\ar-manager-ca-it-main\app\invoices\page.tsx
+140 lines
+Write f:\assignment\ar-manager-ca-it-main\app\invoices\export\route.ts
+36 lines
+Write f:\assignment\ar-manager-ca-it-main\app\ageing\export\route.ts
+27 lines
+Write f:\assignment\ar-manager-ca-it-main\app\invoices\new\page.tsx
+26 lines
+Now the invoice page:
+
+Write f:\assignment\ar-manager-ca-it-main\app\invoices\[id]\page.tsx
+204 lines
+That tax-breakdown condition is convoluted. Simplifying it:
+
+Edit f:\assignment\ar-manager-ca-it-main\app\invoices\[id]\page.tsx
+Modified
+Write f:\assignment\ar-manager-ca-it-main\app\receipts\new\page.tsx
+29 lines
+Now the statement page (on screen and print) and its CSV route:
+
+Write f:\assignment\ar-manager-ca-it-main\lib\statement-params.ts
+18 lines
+Write f:\assignment\ar-manager-ca-it-main\app\statement\page.tsx
+134 lines
+Write f:\assignment\ar-manager-ca-it-main\app\statement\export\route.ts
+37 lines
+All screens are written. Running typegen, type-check, lint and tests:
+
+Bash Typegen, typecheck, lint and test
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && npx next typegen 2>&1 | tail -1 && npx tsc --noEmit 2>&1 | head -40 && echo TSC-DONE && npx eslint . 2>&1 | tail -40 && npm test 2>&1 | tail -5
+
+OUT
+✓ Types generated successfully
+TSC-DONE
+
+F:\assignment\ar-manager-ca-it-main\lib\actions\customers.ts
+  73:70  warning  '_prev' is defined but never used  @typescript-eslint/no-unused-vars
+  73:90  warning  '_fd' is defined but never used    @typescript-eslint/no-unused-vars
+
+F:\assignment\ar-manager-ca-it-main\lib\actions\invoices.ts
+  67:73  warning  '_prev' is defined but never used  @typescript-eslint/no-unused-vars
+  67:93  warning  '_fd' is defined but never used    @typescript-eslint/no-unused-vars
+  75:56  warning  '_prev' is defined but never used  @typescript-eslint/no-unused-vars
+  75:76  warning  '_fd' is defined but never used    @typescript-eslint/no-unused-vars
+
+F:\assignment\ar-manager-ca-it-main\lib\actions\notes.ts
+  69:70  warning  '_prev' is defined but never used  @typescript-eslint/no-unused-vars
+  69:90  warning  '_fd' is defined but never used    @typescript-eslint/no-unused-vars
+
+F:\assignment\ar-manager-ca-it-main\lib\actions\receipts.ts
+  139:62  warning  '_prev' is defined but never used  @typescript-eslint/no-unused-vars
+  139:82  warning  '_fd' is defined but never used    @typescript-eslint/no-unused-vars
+  147:56  warning  '_prev' is defined but never used  @typescript-eslint/no-unused-vars
+  147:76  warning  '_fd' is defined but never used    @typescript-eslint/no-unused-vars
+
+✖ 12 problems (0 errors, 12 warnings)
+
+ Test Files  3 passed (3)
+      Tests  72 passed (72)
+   Start at  23:28:46
+   Duration  2.73s (transform 37%, import 31%, tests 29%, worker 4%)
+Only warnings remain, all about intentionally unused _-prefixed action params. I'm telling ESLint to ignore that convention, then running a production build to test the Cache Components/Suspense rules.
+Edit f:\assignment\ar-manager-ca-it-main\eslint.config.mjs
+Added 6 lines
+Bash Lint and run production build
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && npx eslint . 2>&1 | tail -5 && npm run build 2>&1 | tail -45
+
+OUT
+- Environments: .env.local
+✓ Running next.config.ts took 4.1s
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+- Cache Components enabled
+- Partial Prefetching enabled
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 61s
+  Running TypeScript ...
+  Finished TypeScript in 28.3s ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/16) ...
+  Generating static pages using 3 workers (4/16) 
+  Generating static pages using 3 workers (8/16) 
+  Generating static pages using 3 workers (12/16) 
+✓ Generating static pages using 3 workers (16/16) in 1227ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ◐ /
+├ ◐ /_not-found
+├ ƒ /ageing/export
+├ ◐ /customers
+├   /customers/[id]
+│ └ ◐ /customers/[id]
+├   /customers/[id]/edit
+│ └ ◐ /customers/[id]/edit
+├ ◐ /customers/new
+├ ◐ /invoices
+├   /invoices/[id]
+│ └ ◐ /invoices/[id]
+├ ƒ /invoices/export
+├ ◐ /invoices/new
+├ ◐ /receipts/new
+├ ◐ /statement
+└ ƒ /statement/export
+
+
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+ƒ  (Dynamic)            server-rendered on demand
+Production build passes. Every page is a static shell with dynamic, per-request content, and the CSV routes are fully dynamic. Starting the built app to check real figures against the spot checks:
+
+Bash Start production server on port 3123
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && npx next start -p 3123
+
+OUT
+Command running in background with ID: b773qhphk. Output is being written to: C:\Users\ASUS\AppData\Local\Temp\claude\b32fe8135ffbbecf\c1b54bb4-093e-41ff-99d2-08e57befadbc\tasks\b773qhphk.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains f:\assignment\ar-manager-ca-it-main; directory changes made by the backgrounded command do not apply to subsequent commands.
+Bash Fetch home page as at 31-Aug and extract summary
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && B=http://localhost:3123; txt(){ curl -s --retry 20 --retry-connrefused --retry-delay 1 "$1" | sed -e 's/<[^>]*>/ /g' -e 's/&amp;/\&/g' | tr -s ' \n' ' '; }; C005=$(curl -s --retry 20 --retry-connrefused --retry-delay 1 "$B/customers" | grep -o 'href="/customers/[0-9]*"' | head -5 | tr '\n' ' '); echo "links: $C005"; echo "--- HOME 31-Aug"; txt "$B/?asof=2026-08-31" | grep -o 'Total outstanding.\{0,300\}'
+
+OUT
+links: href="/customers/884" href="/customers/884" href="/customers/885" href="/customers/885" href="/customers/886" 
+--- HOME 31-Aug
+Total outstanding ₹21,18,100.00 on invoices Unapplied credit ₹1,00,000.00 received, not yet allocated Net receivable ₹20,18,100.00 Dr outstanding − unapplied Overdue ₹12,86,200.00 60.7% of outstanding DSO 111 days last 90 days of sales Overdue invoices 11 Ageing by customer Customer Not due 1–30 31–60 
+Total outstanding\"}],[\"$\",\"div\",null,{\"className\":\"mt-1 text-lg font-semibold tabular-nums text-slate-900\",\"children\":\"₹21,18,100.00\"}],[\"$\",\"div\",null,{\"className\":\"mt-0.5 text-xs text-slate-500\",\"children\":\"on invoices\"}]]}],[\"$\",\"div\",null,{\"className\":\"rounded-lg border border-s
+The page renders live figures. Checking the remaining spot checks against the running app, using ids from the fixture:
+
+Bash Verify spot checks against rendered pages
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && B=http://localhost:3123; txt(){ curl -s "$1" | sed -n '/<body/,$p' | sed -e 's/<script[^>]*>.*<\/script>//g' -e 's/<[^>]*>/ /g' | tr -s ' \n' ' '; }; id(){ node -e "const d=require('./tests/fixtures/sample.json');console.log(d.$1.find(r=>r.$2==='$3').id)"; }
+I3=$(id invoices invoice_no BWA/26-27/0003); I21=$(id invoices invoice_no BWA/26-27/0021); I7=$(id invoices invoice_no BWA/26-27/0007); C5=$(id customers code C005)
+echo "#3:"; txt "$B/invoices/$I3?asof=2026-08-31" | grep -o 'Position as at.\{0,330\}' | head -1
+for d in 2026-08-31 2026-09-06 2026-09-15; do echo "#4 $d:"; txt "$B/invoices/$I21?asof=$d" | grep -o 'Outstanding [^A-Z]*Days past due -\?[0-9]*' | head -1; txt "$B/invoices/$I21?asof=$d" | grep -o 'Overdue\|Paid\| Due ' | sort | uniq -c | tr '\n' ' '; echo; done
+echo "#5:"; txt "$B/customers/$C5?asof=2026-08-31" | grep -o 'Net balance ₹[^A-Z]*Invoices outstanding ₹[0-9,.]* Unapplied credit ₹[0-9,.]*' | head -1
+echo "#6:"; txt "$B/customers/$C5?asof=2026-07-12" | grep -o 'Net balance ₹[^A-Z]*Cr' | head -1
+echo "#7:"; txt "$B/invoices/$I7?asof=2026-08-31" | grep -o 'Outstanding ₹[0-9,.]*' | head -1
+echo "#8:"; txt "$B/statement?customer=C002&from=2026-04-01&to=2026-08-31" | grep -o 'Opening balance ₹[0-9,.]* Dr\|Closing balance ₹[^A-Z]*Dr' ; txt "$B/statement?customer=C002&from=2026-04-01&to=2026-08-31" | grep -o '<tbody>.*</tbody>' >/dev/null; curl -s "$B/statement?customer=C002&from=2026-04-01&to=2026-08-31" | grep -o 'whitespace-nowrap">BWA/[^<]*\|whitespace-nowrap">RCT/[^<]*' | wc -l
+echo "#9:"; txt "$B/?asof=2026-08-31" | grep -o 'Broken promises ([0-9]*).\{0,200\}' | head -1
+
+OUT
+#3:
+#4 2026-08-31:
+      1 Overdue 
+#4 2026-09-06:
+      1 Overdue 
+#4 2026-09-15:
+      1 Overdue 
+#5:
+#6:
+#7:
+#8:
+7
+#9:
+My HTML stripping was too greedy: the page is one line, so the <script>…</script> regex swallowed the content. Retrying with the simpler stripper that worked for the home page:
+
+Bash Re-verify spot checks with simpler HTML stripping
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && B=http://localhost:3123; txt(){ curl -s "$1" | sed -e 's/<[^>]*>/ /g' | tr -s ' \n' ' '; }; id(){ node -e "const d=require('./tests/fixtures/sample.json');console.log(d.$1.find(r=>r.$2==='$3').id)"; }
+I3=$(id invoices invoice_no BWA/26-27/0003); I21=$(id invoices invoice_no BWA/26-27/0021); I7=$(id invoices invoice_no BWA/26-27/0007); C5=$(id customers code C005)
+echo "#3:"; txt "$B/invoices/$I3?asof=2026-08-31" | grep -o 'BWA/26-27/0003 [^\\]\{0,120\}' | head -1; txt "$B/invoices/$I3?asof=2026-08-31" | grep -o 'Outstanding ₹[^\\]\{0,120\}' | head -1
+for d in 2026-08-31 2026-09-06 2026-09-15; do echo "#4 $d:"; txt "$B/invoices/$I21?asof=$d" | grep -o 'BWA/26-27/0021 [^\\]\{0,90\}' | head -1; txt "$B/invoices/$I21?asof=$d" | grep -o 'Outstanding ₹[^\\]\{0,60\}' | head -1; done
+echo "#5:"; txt "$B/customers/$C5?asof=2026-08-31" | grep -o 'Net balance ₹[^\\]\{0,140\}' | head -1
+echo "#6:"; txt "$B/customers/$C5?asof=2026-07-12" | grep -o 'Net balance ₹[^\\]\{0,40\}' | head -1
+echo "#7:"; txt "$B/invoices/$I7?asof=2026-08-31" | grep -o 'Outstanding ₹[0-9,.]*' | head -1
+echo "#8:"; txt "$B/statement?customer=C002&from=2026-04-01&to=2026-08-31" | grep -o 'Opening balance [^\\]\{0,20\}\|Closing balance [^\\]\{0,60\}' | head -3
+echo "#9:"; txt "$B/?asof=2026-08-31" | grep -o 'Broken promises ([0-9]*)[^\\]\{0,200\}' | head -1
+
+OUT
+#3:
+BWA/26-27/0003 C002 · Varandha Freight LLP Overdue Part-paid Statement Showing figures as at 31-Aug-2026 . Records dated after this ar
+Outstanding ₹69,600.00 Days past due 90 Ageing bucket 61–90 Allocations (1) Receipt Receipt date Allocation date Amount RCT/26-27/0
+#4 2026-08-31:
+BWA/26-27/0021 C001 · Tamhini Foods Pvt. Ltd. Due Statement Showing figures as at 31-Aug-2026 . Records 
+Outstanding ₹88,500.00 Days past due -4 Ageing bucket Not due Allocations
+#4 2026-09-06:
+BWA/26-27/0021 C001 · Tamhini Foods Pvt. Ltd. Overdue Statement Showing figures as at 06-Sep-2026 . Reco
+Outstanding ₹88,500.00 Days past due 2 Ageing bucket 1–30 Allocations (
+#4 2026-09-15:
+BWA/26-27/0021 C001 · Tamhini Foods Pvt. Ltd. Paid Statement Showing figures as at 15-Sep-2026 . Records
+Outstanding ₹0.00 Days past due 11 Ageing bucket — (paid; would be 1–
+#5:
+Net balance ₹88,800.00 Dr Invoices outstanding ₹1,88,800.00 Unapplied credit ₹1,00,000.00 Overdue ₹1,18,000.00 Ageing: Not due ₹70,800.00 · 1–
+#6:
+Net balance ₹1,00,000.00 Cr Invoices outstanding ₹0
+#7:
+Outstanding ₹3,000.00
+#8:
+Opening balance ₹70,800.00 Dr 18-A
+Closing balance ₹2,95,000.00 ₹1,42,800.00 ₹2,23,000.00 Dr Closing bala
+Closing balance ₹59,000.00 ₹0.00 ₹94,400.00 ₹69,600.00 ₹0.00 ₹0.
+#9:
+Spot checks 3–8 match on the running app. For #9 the grep likely missed because React inserts comment markers inside (1):
+
+Bash Check Needs attention section text
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && curl -s "http://localhost:3123/?asof=2026-08-31" | sed -e 's/<[^>]*>/ /g' | tr -s ' \n' ' ' | grep -o 'Broken promises[^\\]\{0,160\}' | head -1; curl -s "http://localhost:3123/?asof=2026-08-31" | sed -e 's/<[^>]*>/ /g' | tr -s ' \n' ' ' | grep -o 'Over credit limit ([^\\]\{0,200\}' | head -1
+
+OUT
+Broken promises ( 1 ) Varandha Freight LLP : promised ₹69,600.00 by 01-Aug-2026 ; received ₹0.00 (noted 20-Jul-2026 ) Follow-ups due ( 0 ) None. Unapplied credit to alloca
+Over credit limit ( 1 ) Kundalika Castings Pvt. Ltd. : ₹4,46,600.00 Dr against a limit of ₹4,00,000.00 Broken promises ( 1 ) Varandha Freight LLP : promised ₹69,600.00 by 01-Aug-2026 ; received ₹0.00 (noted 20-J
+All 10 spot checks pass on the running app. Next I'll run the payloads from the write paths directly against the database, since server actions can't be driven from curl, then reset the workspace.
+Write C:\Users\ASUS\AppData\Local\Temp\claude\b32fe8135ffbbecf\c1b54bb4-093e-41ff-99d2-08e57befadbc\scratchpad\writes.mjs
+75 lines
+Bash Run write-path payload checks against the DB
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && S="C:/Users/ASUS/AppData/Local/Temp/claude/b32fe8135ffbbecf/c1b54bb4-093e-41ff-99d2-08e57befadbc/scratchpad/writes.mjs" && sed -i "s#^import { createClient } from '@supabase/supabase-js';#import { createRequire } from 'node:module';\nconst { createClient } = createRequire('F:/assignment/ar-manager-ca-it-main/package.json')('@supabase/supabase-js');#" "$S" && node --env-file=.env.local "$S"
+
+OUT
+insert invoice {"id":3190}
+duplicate invoice no ERROR 23505: duplicate key value violates unique constraint "invoices_workspace_id_invoice_no_key"
+bad total ERROR 23514: new row for relation "invoices" violates check constraint "total_equals_taxable_plus_gst"
+edit taxable (should fail) ERROR P0001: An issued invoice cannot be edited. Raise a credit note, or cancel it and raise a new one.
+set disputed "ok"
+insert receipt {"id":1918}
+over-allocate (should fail) ERROR P0001: Receipt RCT/26-27/0018 has only 1100.00 left to allocate.
+cross-customer allocate (should fail) ERROR P0001: Receipt RCT/26-27/0018 and invoice BWA/26-27/0003 belong to different customers.
+allocate [{"id":2030}]
+cancel with allocation (should fail) ERROR P0001: Invoice BWA/26-27/0025 has payments or credit notes against it and cannot be cancelled.
+delete receipt with allocation (should fail) ERROR P0001: Receipt RCT/26-27/0018 has allocations. Remove them before deleting the receipt.
+remove allocation [{"id":2030}]
+delete receipt [{"id":1918}]
+cancel invoice [{"id":3190}]
+reinstate (should fail) ERROR P0001: A cancelled invoice cannot be reinstated.
+delete invoice (should fail) ERROR 42501: permission denied for table invoices
+CN too large (should fail) ERROR P0001: Credit note of 3068.00 exceeds the 3000.00 outstanding on invoice BWA/26-27/0007.
+CN ok [{"id":137}]
+note [{"id":811}]
+customer update [{"id":886}]
+customer insert [{"id":892}]
+duplicate customer code ERROR 23505: duplicate key value violates unique constraint "customers_workspace_id_code_key"
+[This command modified 1 file you've previously read: C:\Users\ASUS\AppData\Local\Temp\claude\b32fe8135ffbbecf\c1b54bb4-093e-41ff-99d2-08e57befadbc\scratchpad\writes.mjs. Call Read before editing.]
+Every payload shape is accepted and rule violations return readable messages; before resetting, I'm checking that the app's control check still holds with the extra records.
+Bash Check control check, reset workspace, refresh fixture
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && for d in 2026-08-31 2026-11-27; do curl -s "http://localhost:3123/?asof=$d" | grep -c "Control check failed"; done; curl -s "http://localhost:3123/invoices?status=Cancelled" | sed -e 's/<[^>]*>/ /g' | tr -s ' \n' ' ' | grep -o 'BWA/26-27/00\(14\|25\) [^\\]\{0,60\}' | sort -u; set -a; . ./.env.local; set +a; curl -s -X POST "$SUPABASE_URL/rest/v1/rpc/reset_workspace" -H "apikey: $SUPABASE_ANON_KEY" -H "x-workspace: $AR_WORKSPACE_ID" -H "Content-Type: application/json" -d '{}'; echo; node --env-file=.env.local scripts/snapshot.ts 2>/dev/null | tail -1 && git diff --stat tests/fixtures/sample.json
+
+OUT
+0
+0
+BWA/26-27/0014 Krishnaveni Infra Projects Ltd. 01-Jul-2026 15-Aug-2026 ₹2
+BWA/26-27/0025 Tamhini Foods Pvt. Ltd. 27-Nov-2026 27-Dec-2026 ₹1,180.05 
+"Workspace reset to the sample data."
+Wrote tests/fixtures/sample.json
+warning: in the working copy of 'tests/fixtures/sample.json', LF will be replaced by CRLF the next time Git touches it
+ tests/fixtures/sample.json | 350 ++++++++++++++++++++++-----------------------
+ 1 file changed, 175 insertions(+), 175 deletions(-)
+The control check passes on both dates and the cancelled test invoice displays correctly. The new snapshot only differs in ids, so I'm keeping the committed fixture and removing the confusing "(paid; would be …)" text on paid invoices.
+Bash Restore fixture and simplify paid bucket text
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && git checkout -- tests/fixtures/sample.json && sed -i 's/{pos.bucket ? bucketLabel(pos.bucket) : `— (paid; would be ${bucketLabel(bucketFor(pos.daysPastDue))})`}/{pos.bucket ? bucketLabel(pos.bucket) : "— (nothing outstanding)"}/; s/import { bucketFor, cancellationBlocker,/import { cancellationBlocker,/' "app/invoices/[id]/page.tsx" && grep -n "nothing outstanding\|import { cancellationBlocker" "app/invoices/[id]/page.tsx"
+
+OUT
+6:import { cancellationBlocker, invoicePositions, invoiceRemaining, notesAsOf, promiseStatuses } from '@/lib/ar';
+111:                <tr><td>Ageing bucket</td><td className="num">{pos.bucket ? bucketLabel(pos.bucket) : "— (nothing outstanding)"}</td></tr>
+[This command modified 1 file you've previously read: app\invoices\[id]\page.tsx. Call Read before editing.]
+Now the README and the manual test script. Checking the scaffold README before replacing it:
+
+Bash Inspect current README
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && head -5 README.md && git log --oneline -- README.md | head -3
+
+OUT
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+## Getting Started
+
+First, run the development server:
+cc01980 Scaffold Next.js skeleton
+It's the stock create-next-app README, so I'll replace it.
+
+Write f:\assignment\ar-manager-ca-it-main\README.md
+85 lines
+Write f:\assignment\ar-manager-ca-it-main\docs\TESTING.md
+69 lines
+Numbers in the test script check out (₹40,000 × 10/108 = ₹3,703.70; 0003 is oldest by due date). Stopping the server, then a final lint, test and build pass:
+
+TaskStop
+IN
+{
+  "task_id": "b773qhphk"
+}
+OUT
+{"message":"Successfully stopped task: b773qhphk (cd \"f:/assignment/ar-manager-ca-it-main\" && npx next start -p 3123)","task_id":"b773qhphk","task_type":"local_bash","command":"cd \"f:/assignment/ar-manager-ca-it-main\" && npx next start -p 3123"}
+Bash Final lint, test, build and git status
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && npx eslint . 2>&1 | tail -5 && npm test 2>&1 | grep -E "Tests|Test Files" && npm run build 2>&1 | grep -E "Compiled|error|Error|Finished TypeScript" ; git status --short
+
+OUT
+ Test Files  3 passed (3)
+      Tests  72 passed (72)
+✓ Compiled successfully in 70s
+  Finished TypeScript in 30.8s ...
+ M README.md
+ M app/globals.css
+ M app/layout.tsx
+ M app/page.tsx
+ M eslint.config.mjs
+ M lib/ar/gst.ts
+ M lib/ar/index.ts
+ M lib/format.ts
+?? app/ageing/
+?? app/customers/
+?? app/error.tsx
+?? app/invoices/
+?? app/loading.tsx
+?? app/not-found.tsx
+?? app/receipts/
+?? app/statement/
+?? components/
+?? docs/TESTING.md
+?? lib/actions/
+?? lib/ar/lists.ts
+?? lib/db-errors.ts
+?? lib/filters.ts
+?? lib/page.ts
+?? lib/statement-params.ts
+?? lib/states.ts
+?? lib/url.ts
+?? lib/validation.ts
+Lint is clean, all 72 tests pass and the build succeeds. Committing in build-order steps (no .env.local in the list):
+
+Bash Commit UI work in build-order steps
+IN
+cd "f:/assignment/ar-manager-ca-it-main" && T="
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"; c(){ msg="$1"; shift; git add "$@" && git commit -q -m "$msg$T"; } 2>/dev/null
+c "Add layout with navigation, as-at date picker and shared UI helpers" app/layout.tsx app/globals.css app/loading.tsx app/error.tsx app/not-found.tsx components/AsOfPicker.tsx components/NavLinks.tsx components/ui.tsx components/FormBits.tsx components/forms/useForm.ts lib/url.ts lib/page.ts lib/format.ts lib/db-errors.ts lib/validation.ts lib/actions/state.ts lib/actions/common.ts lib/ar/lists.ts lib/ar/index.ts eslint.config.mjs
+c "Add Customer Master: list, add, edit, deactivate and customer page" app/customers/page.tsx app/customers/new "app/customers/[id]/edit" components/forms/CustomerForm.tsx lib/actions/customers.ts lib/states.ts
+c "Add invoices: list with filters and totals, create with preview, credit notes, cancel, disputed" app/invoices components/forms/InvoiceForm.tsx components/forms/CreditNoteForm.tsx lib/actions/invoices.ts lib/ar/gst.ts lib/filters.ts
+c "Add Overdue at a glance home screen and ageing CSV export" app/page.tsx app/ageing
+c "Add record payment with oldest-first allocation, unapplied credit allocation and corrections" app/receipts components/forms/ReceiptForm.tsx components/forms/AllocateForm.tsx components/forms/AllocationTable.tsx lib/actions/receipts.ts
+c "Add notes with follow-ups and promises, and the customer page timeline" lib/actions/notes.ts components/forms/NoteForm.tsx "app/customers/[id]/page.tsx"
+c "Add statement of account with A4 print layout and CSV export" app/statement lib/statement-params.ts
+c "Add README and manual test script" README.md docs/TESTING.md
+git status --short; git log --oneline | head -12
+
+OUT
+e9f86bd Add README and manual test script
+3670094 Add statement of account with A4 print layout and CSV export
+c9ea1e5 Add notes with follow-ups and promises, and the customer page timeline
+60c0cb7 Add record payment with oldest-first allocation, unapplied credit allocation and corrections
+ace6865 Add Overdue at a glance home screen and ageing CSV export
+a84bd87 Add invoices: list with filters and totals, create with preview, credit notes, cancel, disputed
+1b08558 Add Customer Master: list, add, edit, deactivate and customer page
+d7eb43b Add layout with navigation, as-at date picker and shared UI helpers
+c73192f Add lib/ar calculation module with Vitest spot checks
+3f4deac Add Supabase client, AR types, data loader and sample-data fixture
+cc01980 Scaffold Next.js skeleton
+a72df6a Move brief to docs/BRIEF.md
+The AR Manager is built and every spot check in the brief passes. The tests check all ten offline, and I confirmed spot checks 3–9 on the running production build as well. The 72 Vitest tests pass, lint is clean and npm run build succeeds.
+
+.env.local needed one fix. It named the variable WORKSPACE_ID, but the brief requires AR_WORKSPACE_ID. I renamed it. Without that, every request would fail with "Missing x-workspace header". The connection works and the workspace holds exactly the sample data. If you deploy to Vercel, use the name AR_WORKSPACE_ID there too.
+
+What I built, in the brief's order:
+
+Data layer: the database client in lib/db.ts (server-only), the types, a loader that converts every amount to whole paise once, and scripts/snapshot.ts. The snapshot script writes tests/fixtures/sample.json without the workspace id, so the fixture is safe to commit. I reset the workspace before taking it, as the brief says.
+Calculation module (lib/ar/): every function from §4.7, plus the checks that run before any save, which explain problems in plain language.
+Tests:
+all ten spot checks;
+balanceCheck returns no differences on every day from 1 Jan to 31 Oct 2026;
+every statement's closing balance matches the document balance, for every customer;
+DSO matches an independent calculation on every day;
+every stored due date and GST amount in the sample data matches what the module calculates;
+bucket boundaries, numbering, promises and follow-ups, and the formatting, CSV and as-at helpers.
+Screens and actions: all four areas plus statement, print, the three CSV exports and all the corrections, each kept on the as-at date in the URL. Forms preview the same calculations the server uses, and inputs are checked before anything is saved.
+What I tested beyond the unit tests:
+
+I sent the exact payloads the save actions use straight to the real database. All were accepted, and each rule violation came back with a readable message.
+The control check still held with those test records in place.
+I then reset the workspace, so it is back to clean sample data.
+Things to know:
+
+Vitest wouldn't run as installed. It needs vite, which wasn't installed, and it conflicts with @types/node@^20. I added vite@8.3.8 and moved @types/node to version 24.
+This Next.js version differs from what I knew. Pages that read ?asof= need a loading boundary, so I added app/loading.tsx. The error page's prop is retry, not reset.
+Decisions I made where the brief was silent are listed under Assumptions in README.md. The main ones are how TDS is pre-filled, that save limits count every allocation regardless of date, and how the credit-limit warning is worked out.
+Not in automated tests: the screens themselves have no browser tests. docs/TESTING.md is the manual click-through to run before each release.
+Git: I made 10 local commits, one per build step. I have not pushed or deployed to Vercel. .env.local is excluded and was never committed.
+
+Your next steps are to push, deploy with the three environment variables, add your conversations to ai-logs/, and run docs/TESTING.md on the live site.
+
+Idle 1d 19h. The prompt cache has likely expired, so your next message will re-cache about 298k tokens.
